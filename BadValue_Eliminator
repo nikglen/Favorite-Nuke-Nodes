@@ -1,0 +1,245 @@
+set cut_paste_input [stack 0]
+version 14.1 v8
+push $cut_paste_input
+Group {
+ name BadValue_Eliminator_N
+ tile_color 0xb6ffff
+ selected true
+ xpos 3638
+ ypos 1997
+ addUserKnob {20 inf_nan l "inf & nan"}
+ addUserKnob {20 group l "nan & inf" n 1}
+ addUserKnob {26 text l " " T " "}
+ addUserKnob {6 Inf l inf -STARTLINE}
+ Inf true
+ addUserKnob {6 nan -STARTLINE}
+ nan true
+ addUserKnob {20 ShowValue n 1}
+ addUserKnob {6 show l "Show where are the value" +STARTLINE}
+ addUserKnob {41 size T FilterErode1.size}
+ addUserKnob {20 endGroup_2 l endGroup n -1}
+ addUserKnob {26 text_1 l " " T " "}
+ addUserKnob {20 endGroup n -1}
+ addUserKnob {26 text_4 l " " T " "}
+ addUserKnob {26 C l "nick.sb1@gmail.com " T "(2022) V1.0"}
+ addUserKnob {20 Exponential_value_grp l Exponential_value}
+ addUserKnob {26 text_2 l " " T " "}
+ addUserKnob {20 Exponential_value_eliminatorGRP l Exponential_value_eliminator n 1}
+ addUserKnob {41 Limit T Exponential_value_eliminator.Limit}
+ addUserKnob {26 text_1_1 l " " T "\nvalue between 0 and <Limit> = 0\n\neliminate exponential value such as 2.5e-15"}
+ addUserKnob {20 endGroup_1 l endGroup n -1}
+}
+ Input {
+  inputs 0
+  name B
+  xpos 547
+  ypos 437
+ }
+ Dot {
+  name Dot86
+  xpos 581
+  ypos 542
+ }
+set Nbc1a9e80 [stack 0]
+ Expression {
+  expr0 isnan(r)?1:0
+  expr1 isnan(g)?1:0
+  expr2 isnan(b)?1:0
+  expr3 isnan(a)?1:0
+  name nan_show
+  xpos 335
+  ypos 691
+  disable {{!parent.nan}}
+ }
+push $Nbc1a9e80
+ Expression {
+  expr0 isinf(r)?1:0
+  expr1 isinf(g)?1:0
+  expr2 isinf(b)?1:0
+  expr3 isnan(a)?1:0
+  name INF_show
+  xpos 456
+  ypos 688
+  disable {{!parent.Inf}}
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge1
+  xpos 391
+  ypos 763
+ }
+ FilterErode {
+  channels rgba
+  size -6
+  name FilterErode1
+  xpos 391
+  ypos 821
+ }
+ Dot {
+  name Dot1
+  xpos 425
+  ypos 863
+ }
+set N8bbe8430 [stack 0]
+ Shuffle {
+  red black
+  blue black
+  alpha black
+  name Shuffle28
+  tile_color 0x1fff00ff
+  xpos 344
+  ypos 941
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 8a49df94-35a3-11e7-a0df-3085a99679b6
+ }
+push $N8bbe8430
+ Shuffle {
+  green black
+  blue black
+  alpha black
+  name Shuffle29
+  tile_color 0xff0000ff
+  xpos 278
+  ypos 911
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 8a49df94-35a3-11e7-a0df-3085a99679b6
+ }
+push 0
+push $N8bbe8430
+ Shuffle {
+  red alpha
+  green alpha
+  blue alpha
+  name Shuffle5
+  tile_color 0xffffffff
+  xpos 489
+  ypos 991
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 8a49df94-35a3-11e7-a0df-3085a99679b6
+ }
+push $N8bbe8430
+ Shuffle {
+  red black
+  green black
+  alpha black
+  name Shuffle27
+  tile_color 0x1f00ffff
+  xpos 409
+  ypos 967
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 8a49df94-35a3-11e7-a0df-3085a99679b6
+ }
+ Merge2 {
+  inputs 4+1
+  operation plus
+  name Merge19
+  xpos 391
+  ypos 1065
+ }
+push $Nbc1a9e80
+ Expression {
+  expr0 isnan(r)?0:r
+  expr1 isnan(g)?0:g
+  expr2 isnan(b)?0:b
+  expr3 isnan(a)?0:a
+  name nan_handler3
+  xpos 728
+  ypos 688
+  disable {{!parent.nan}}
+ }
+set N8bbaf4b0 [stack 0]
+ Expression {
+  expr0 isinf(r)?0:r
+  expr1 isinf(g)?0:g
+  expr2 isinf(b)?0:b
+  expr3 isnan(a)?0:a
+  name inf_handler4
+  xpos 728
+  ypos 778
+  disable {{!parent.Inf}}
+ }
+ Clamp {
+  minimum -100
+  maximum 100
+  name Clamp1
+  xpos 728
+  ypos 829
+ }
+ Dot {
+  name Dot2
+  xpos 762
+  ypos 1087
+ }
+ Switch {
+  inputs 2
+  which {{parent.show}}
+  name Switch1
+  selected true
+  xpos 605
+  ypos 1282
+ }
+ Dot {
+  name Dot90
+  xpos 639
+  ypos 1362
+ }
+set N598a3280 [stack 0]
+ Group {
+  name Exponential_value_eliminator
+  xpos 605
+  ypos 1444
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {26 text l " " T " "}
+  addUserKnob {7 Limit t "value between 0 and <Limit> = 0" R 0 0.01}
+  Limit 0.0001
+  addUserKnob {26 text_1 l " " T "\nvalue between 0 and <Limit> = 0\n\neliminate exponential value such as 2.5e-15"}
+ }
+  Input {
+   inputs 0
+   name Input1
+   xpos 509
+   ypos 431
+  }
+  Expression {
+   expr0 "r\n> -limit && r < limit ? 0 : r  "
+   expr1 "g\n> -limit && g < limit ? 0 : g "
+   expr2 "b\n> -limit && b < limit ? 0 : b"
+   expr3 "a\n> -limit && a < limit ? 0 : a  "
+   name Exponential_value_eliminator_exp
+   selected true
+   xpos 509
+   ypos 492
+   addUserKnob {20 vgas l Vgas}
+   addUserKnob {1 nativeUID +DISABLED}
+   nativeUID ece3a84a-5ff9-11eb-b5b3-b06ebf386952
+   addUserKnob {7 limit}
+   limit {{parent.Limit}}
+  }
+  Output {
+   name Output1
+   xpos 509
+   ypos 571
+  }
+ end_group
+ Output {
+  name Output1
+  xpos 605
+  ypos 1556
+ }
+push $N8bbaf4b0
+push $N598a3280
+ Viewer {
+  inputs 2
+  frame_range 1001-1056
+  viewerProcess "sRGB (default)"
+  input_process false
+  name Viewer1
+  xpos 243
+  ypos 1131
+ }
+end_group
