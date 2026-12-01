@@ -1,5 +1,5 @@
 set cut_paste_input [stack 0]
-version 14.1 v4
+version 14.1 v8
 push $cut_paste_input
 Group {
  name Fuse1
@@ -10,8 +10,8 @@ Group {
  note_font_size 12
  note_font_color 0xff
  selected true
- xpos 4596
- ypos -15672
+ xpos 2565
+ ypos 1994
  addUserKnob {20 Fuse}
  addUserKnob {26 "" l "<b><u>Light Flare</u></b>"}
  addUserKnob {7 WrapFlare_amount l Amount}
@@ -70,7 +70,7 @@ Group {
   xpos -117
   ypos 378
  }
-set N2533b6c0 [stack 0]
+set Nbbfaaa20 [stack 0]
  Dot {
   name Dot15
   xpos -446
@@ -100,7 +100,7 @@ set N2533b6c0 [stack 0]
   xpos 2521
   ypos 235
  }
-set N2535c160 [stack 0]
+set Nbbdab0f0 [stack 0]
  Shuffle2 {
   fromInput1 {{0} B}
   fromInput2 {{0} B}
@@ -114,7 +114,7 @@ set N2535c160 [stack 0]
   xpos 2521
   ypos 2175
  }
-set N25161350 [stack 0]
+set Nbbca9b30 [stack 0]
  Dot {
   name Dot23
   xpos 1974
@@ -141,13 +141,13 @@ set N25161350 [stack 0]
   xpos 2160
   ypos 2684
  }
-push $N2533b6c0
+push $Nbbfaaa20
  Unpremult {
   name Unpremult1
   xpos -152
   ypos 1004
  }
-set N25193a80 [stack 0]
+set Nbb89f100 [stack 0]
  Dot {
   name Dot13
   xpos -324
@@ -158,14 +158,14 @@ set N25193a80 [stack 0]
   xpos -324
   ypos 2072
  }
-push $N2533b6c0
-push $N2535c160
+push $Nbbfaaa20
+push $Nbbdab0f0
  Dot {
   name Dot3
   xpos 1736
   ypos 235
  }
-set N251a6420 [stack 0]
+set Nbb7a1750 [stack 0]
  Dot {
   name Dot20
   xpos 1059
@@ -193,8 +193,8 @@ set N251a6420 [stack 0]
   xpos 1059
   ypos 689
  }
-set N251d58e0 [stack 0]
-push $N251a6420
+set Nbb4a0250 [stack 0]
+push $Nbb7a1750
  Keyer {
   operation "luminance key"
   range {{WrapFlare_keyLowThresh i x1 0} {WrapFlare_keyHighThresh i x1 0.5} {1 i x1 0} {1 i x1 0.02088665026}}
@@ -219,7 +219,7 @@ push $N251a6420
   xpos 1736
   ypos 782
  }
-set N251ffaf0 [stack 0]
+set Nbb2aa180 [stack 0]
  Blur {
   size {{WrapFlare_size i} {WrapFlare_size i}}
   name BlurFlare
@@ -227,7 +227,7 @@ set N251ffaf0 [stack 0]
   xpos 1566
   ypos 871
  }
-push $N251ffaf0
+push $Nbb2aa180
  Blur {
   size {{BlurFlare.size*2 i} {BlurFlare.size*2 i}}
   name Blur6
@@ -241,7 +241,7 @@ push $N251ffaf0
   xpos 1566
   ypos 973
  }
-push $N251ffaf0
+push $Nbb2aa180
  Blur {
   size {{Blur6.size*2 i} {Blur6.size*2 i}}
   name Blur7
@@ -255,7 +255,7 @@ push $N251ffaf0
   xpos 1566
   ypos 1027
  }
-push $N251ffaf0
+push $Nbb2aa180
  Blur {
   size {{Blur7.size*2 i} {Blur7.size*2 i}}
   name Blur8
@@ -287,13 +287,13 @@ push $N251ffaf0
   xpos 1600
   ypos 1950
  }
-push $N251d58e0
+push $Nbb4a0250
  Dot {
   name Dot5
   xpos 1059
   ypos 774
  }
-set N250936f0 [stack 0]
+set Nba8ade30 [stack 0]
  Blur {
   size {{WrapAll_size i} {WrapAll_size i}}
   name BlurBgWrapSize
@@ -301,7 +301,7 @@ set N250936f0 [stack 0]
   xpos 935
   ypos 876
  }
-push $N250936f0
+push $Nba8ade30
  Blur {
   size {{BlurBgWrapSize.size*2 i} {BlurBgWrapSize.size*2 i}}
   name Blur2
@@ -315,7 +315,7 @@ push $N250936f0
   xpos 935
   ypos 968
  }
-push $N250936f0
+push $Nba8ade30
  Blur {
   size {{Blur2.size*2 i} {Blur2.size*2 i}}
   name Blur3
@@ -329,7 +329,7 @@ push $N250936f0
   xpos 935
   ypos 1025
  }
-push $N250936f0
+push $Nba8ade30
  Blur {
   size {{Blur3.size*2 i} {Blur3.size*2 i}}
   name Blur4
@@ -361,7 +361,7 @@ push $N250936f0
   xpos 969
   ypos 1693
  }
-push $N251d58e0
+push $Nbb4a0250
  Dot {
   name Dot10
   xpos 445
@@ -372,7 +372,7 @@ push $N251d58e0
   xpos 445
   ypos 788
  }
-set N2512bfc0 [stack 0]
+set Nb9ea74f0 [stack 0]
  Blur {
   size {{iColor_size} {iColor_size}}
   name iColor
@@ -380,7 +380,7 @@ set N2512bfc0 [stack 0]
   xpos 320
   ypos 882
  }
-push $N2512bfc0
+push $Nb9ea74f0
  Blur {
   size {{iColor.size*2 i} {iColor.size*2 i}}
   name Blur1
@@ -394,7 +394,7 @@ push $N2512bfc0
   xpos 316
   ypos 965
  }
-push $N2512bfc0
+push $Nb9ea74f0
  Blur {
   size {{Blur1.size*2 i} {Blur1.size*2 i}}
   name Blur5
@@ -408,7 +408,7 @@ push $N2512bfc0
   xpos 316
   ypos 1022
  }
-push $N2512bfc0
+push $Nb9ea74f0
  Blur {
   size {{Blur5.size*2 i} {Blur5.size*2 i}}
   name Blur9
@@ -429,8 +429,8 @@ push $N2512bfc0
   xpos 316
   ypos 1143
  }
-set N24f9cfb0 [stack 0]
-push $N24f9cfb0
+set Nb97a8dc0 [stack 0]
+push $Nb97a8dc0
  Expression {
   expr0 (1/(r*.3+g*.59+b*.11))*r
   expr1 (1/(r*.3+g*.59+b*.11))*g
@@ -439,7 +439,7 @@ push $N24f9cfb0
   xpos 122
   ypos 1150
  }
-push $N25193a80
+push $Nbb89f100
  Dot {
   name Dot12
   xpos 29
@@ -465,7 +465,7 @@ push $N25193a80
   xpos -5
   ypos 1193
  }
-push $N25193a80
+push $Nbb89f100
  Keymix {
   inputs 3
   name Keymix1
@@ -503,7 +503,7 @@ push $N25193a80
   xpos -116
   ypos 2262
  }
-push $N25161350
+push $Nbbca9b30
  Merge2 {
   inputs 2
   name Merge7
