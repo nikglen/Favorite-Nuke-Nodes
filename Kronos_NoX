@@ -1,0 +1,133 @@
+set cut_paste_input [stack 0]
+version 14.1 v8
+push $cut_paste_input
+Group {
+ name Kronos_NoX
+ onCreate "n=nuke.thisNode()\nn\['vdetail'].setFlag(0x0000000000000004)\nn\['vsmooth'].setFlag(0x0000000000000004)\n"
+ selected true
+ xpos 4079
+ ypos 817
+ addUserKnob {20 User}
+ addUserKnob {41 useGPUIfAvailable l "Use GPU if available" T Kronos1.useGPUIfAvailable}
+ addUserKnob {41 first_frame l "Input Range" T FrameRange1.first_frame}
+ addUserKnob {41 last_frame l "" -STARTLINE T FrameRange1.last_frame}
+ addUserKnob {41 reset -STARTLINE T FrameRange1.reset}
+ addUserKnob {26 channelstext l Channels T ""}
+ addUserKnob {22 chanrgba l <b>RGBA</b> -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"chanrgba\").setLabel(\"<b>RGBA</b>\")\nk(\"chanall\").setLabel(\"<font color=gray>all</font>\")\nnuke.toNode(\"Remove1\")\[\"channels\"].setValue(\"rgba\")\nnuke.toNode(\"Copy1\")\[\"channels\"].setValue(\"rgba\")"}
+ addUserKnob {22 chanall l "<font color=gray>all</font>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"chanrgba\").setLabel(\"<font color=gray>rgba</font>\")\nk(\"chanall\").setLabel(\"<b>ALL</b>\")\nnuke.toNode(\"Remove1\")\[\"channels\"].setValue(\"all\")\nnuke.toNode(\"Copy1\")\[\"channels\"].setValue(\"all\")"}
+ addUserKnob {26 methodtext l Method T ""}
+ addUserKnob {22 mframe l <b>Frame</b> -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"mframe\").setLabel(\"<b>Frame</b>\")\nk(\"mblend\").setLabel(\"<font color=gray>Blend</font>\")\nk(\"mmotion\").setLabel(\"<font color=gray>Motion</font>\")\nk(\"method\").setValue(0)"}
+ addUserKnob {22 mblend l "<font color=gray>Blend</font>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"mframe\").setLabel(\"<font color=gray>Frame</font>\")\nk(\"mblend\").setLabel(\"<b>Blend</b>\")\nk(\"mmotion\").setLabel(\"<font color=gray>Motion</font>\")\nk(\"method\").setValue(1)"}
+ addUserKnob {22 mmotion l "<font color=gray>Motion</font>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"mframe\").setLabel(\"<font color=gray>Frame</font>\")\nk(\"mblend\").setLabel(\"<font color=gray>Blend</font>\")\nk(\"mmotion\").setLabel(\"<b>Motion</b>\")\nk(\"method\").setValue(2)"}
+ addUserKnob {3 method l "" -STARTLINE +INVISIBLE}
+ addUserKnob {26 timingtext l Timing T ""}
+ addUserKnob {22 tout l "<font color=gray>Output Speed</font>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"tout\").setLabel(\"<b>Output Speed</b>\")\nk(\"tin\").setLabel(\"<font color=gray>Input Speed</font>\")\nk(\"tframe\").setLabel(\"<font color=gray>Frame</font>\")\nk(\"timing\").setValue(0)\nn.knobs()\['outspeed'].setVisible(True)\nn.knobs()\['inspeed'].setVisible(False)\nn.knobs()\['timeframe'].setVisible(False)\n\n"}
+ addUserKnob {22 tin l "<font color=gray>Input Speed</font>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"tout\").setLabel(\"<font color=gray>Output Speed</font>\")\nk(\"tin\").setLabel(\"<b>Input Speed</b>\")\nk(\"tframe\").setLabel(\"<font color=gray>Frame</font>\")\nk(\"timing\").setValue(1)\nn.knobs()\['outspeed'].setVisible(False)\nn.knobs()\['inspeed'].setVisible(True)\nn.knobs()\['timeframe'].setVisible(False)"}
+ addUserKnob {22 tframe l <b>Frame</b> -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"tout\").setLabel(\"<font color=gray>Output Speed</font>\")\nk(\"tin\").setLabel(\"<font color=gray>Input Speed</font>\")\nk(\"tframe\").setLabel(\"<b>Frame</b>\")\nk(\"timing\").setValue(2)\nn.knobs()\['outspeed'].setVisible(False)\nn.knobs()\['inspeed'].setVisible(False)\nn.knobs()\['timeframe'].setVisible(True)"}
+ addUserKnob {3 timing l "" -STARTLINE +INVISIBLE}
+ timing 2
+ addUserKnob {16 outspeed l "Output Speed" +HIDDEN}
+ outspeed 0.5
+ addUserKnob {16 inspeed l "Input Speed" +HIDDEN}
+ inspeed 0.5
+ addUserKnob {16 timeframe l Frame R 1001 2000}
+ timeframe 1001
+ addUserKnob {26 motiontext l Motion T " "}
+ addUserKnob {22 mregularized l <b>Regularized</b> -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"mlocal\").setLabel(\"<font color=gray>Local</font>\")\nk(\"mregularized\").setLabel(\"<b>Regularized</b>\")\nk(\"motionmethod\").setValue(0)\nn.knobs()\['vstrength'].setVisible(True)\nn.knobs()\['vsmooth'].setVisible(False)"}
+ addUserKnob {22 mlocal l "<font color=gray>Local</font>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"mlocal\").setLabel(\"<b>Local</b>\")\nk(\"mregularized\").setLabel(\"<font color=gray>Regularized</font>\")\nk(\"motionmethod\").setValue(1)\nn.knobs()\['vstrength'].setVisible(False)\nn.knobs()\['vsmooth'].setVisible(True)"}
+ addUserKnob {3 motionmethod l "" -STARTLINE +INVISIBLE}
+ addUserKnob {7 vdetail l "       Vector Detail" R 0.01 1}
+ vdetail 0.3
+ addUserKnob {7 vstrength l Strength R 0 1.5}
+ vstrength 1.5
+ addUserKnob {7 vsmooth l Smoothness +HIDDEN R 0.01 1}
+ vsmooth 0.5
+ addUserKnob {26 filtertext l Filter T ""}
+ addUserKnob {22 filter0 l <b>Bilinear</b> -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"filter0\").setLabel(\"<b>Bilinear</b>\")\nk(\"filter1\").setLabel(\"<font color=gray>Lanczos4</font>\")\nk(\"filter2\").setLabel(\"<font color=gray>Lanczos6</font>\")\nk(\"filter\").setValue(0)"}
+ addUserKnob {22 filter1 l "<font color=gray>Lanczos4</font>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"filter0\").setLabel(\"<font color=gray>Bilinear</font>\")\nk(\"filter1\").setLabel(\"<b>Lanczos4</b>\")\nk(\"filter2\").setLabel(\"<font color=gray>Lanczos6</font>\")\nk(\"filter\").setValue(1)"}
+ addUserKnob {22 filter2 l "<font color=gray>Lanczos6</font>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"filter0\").setLabel(\"<font color=gray>Bilinear</font>\")\nk(\"filter1\").setLabel(\"<font color=gray>Lanczos4</font>\")\nk(\"filter2\").setLabel(\"<b>Lanczos6</b>\")\nk(\"filter\").setValue(2)"}
+ addUserKnob {3 filter l "" -STARTLINE +INVISIBLE}
+ addUserKnob {20 shuttergroup l Shutter n 1}
+ shuttergroup 0
+ addUserKnob {3 ssamples l "Shutter Samples"}
+ ssamples 1
+ addUserKnob {26 autotext l "      Automatic Shutter Time" -STARTLINE T " "}
+ addUserKnob {22 autoswitch l "<font color=gray>on / </font><b>OFF</b>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nch=k(\"autocheck\").getValue()\nif ch==0:\n  k(\"autoswitch\").setLabel(\"<b>ON</b><font color=gray> / off</font>\")\n  k(\"autocheck\").setValue(True)\n  n.knobs()\['stime'].setEnabled(False)\nelse:\n  k(\"autoswitch\").setLabel(\"<font color=gray>on / </font><b>OFF</b>\")\n  k(\"autocheck\").setValue(False)\n  n.knobs()\['stime'].setEnabled(True)"}
+ addUserKnob {6 autocheck -STARTLINE +INVISIBLE}
+ addUserKnob {7 stime l "Shutter Time" R 0 3}
+ addUserKnob {6 farm l "Motion Blur On Farm Only" +STARTLINE}
+ addUserKnob {20 endGroup n -1}
+ addUserKnob {6 flicker l "Flicker Compensation" +STARTLINE}
+ addUserKnob {6 legacy l "Legacy Mode" +STARTLINE}
+}
+ Input {
+  inputs 0
+  name Input1
+  xpos -504
+  ypos 120
+ }
+ Dot {
+  name Dot1
+  xpos -476
+  ypos 177
+ }
+set N3cafaaa0 [stack 0]
+ Remove {
+  operation keep
+  channels rgba
+  name Remove1
+  xpos -757
+  ypos 237
+ }
+ Kronos {
+  input.first {{parent.FrameRange1.first_frame}}
+  input.last {{parent.FrameRange1.last_frame}}
+  retimedChannels all
+  interpolation {{parent.method}}
+  timing2 {{parent.timing}}
+  timingOutputSpeed {{parent.outspeed}}
+  timingInputSpeed {{parent.inspeed}}
+  timingFrame2 {{parent.timeframe}}
+  motionEstimation {{parent.motionmethod}}
+  vectorDetailLocal {{parent.vdetail}}
+  smoothnessLocal {{parent.vsmooth}}
+  vectorDetailReg {{parent.vdetail}}
+  strengthReg {{parent.vstrength}}
+  resampleType {{parent.filter}}
+  Shutter 1
+  shutterSamples {{fsamples}}
+  shutterTime {{parent.stime}}
+  autoShutterTime {{parent.autocheck}}
+  Advanced 1
+  flickerCompensation {{parent.flicker}}
+  legacyModeNuke9 {{parent.legacy}}
+  name Kronos1
+  xpos -757
+  ypos 363
+  addUserKnob {20 User}
+  addUserKnob {3 fsamples l samples}
+  fsamples {{"parent.farm?\$gui?1:parent.ssamples:parent.ssamples"}}
+ }
+push $N3cafaaa0
+ Copy {
+  inputs 2
+  channels rgba
+  name Copy1
+  xpos -504
+  ypos 388
+ }
+ Output {
+  name Output1
+  xpos -504
+  ypos 502
+ }
+push $N3cafaaa0
+ FrameRange {
+  first_frame 1001
+  last_frame 1118
+  time ""
+  name FrameRange1
+  xpos -640
+  ypos 179
+ }
+end_group
