@@ -1,0 +1,541 @@
+set cut_paste_input [stack 0]
+version 14.1 v8
+push $cut_paste_input
+Group {
+ name Morph_Dissolve_Rife
+ help "Allows to morph between two moving plates automatically, or can be used to improve manual Morphs."
+ tile_color 0x890074ff
+ label "(Plate \[value morph])\n\[value method]\"
+ selected true
+ xpos 3954
+ ypos 1979
+ addUserKnob {20 User}
+ addUserKnob {26 localGPU l "Local GPU:" T ""}
+ addUserKnob {26 gpuName_1 l "" -STARTLINE T "NVIDIA GeForce RTX 3060 Ti"}
+ addUserKnob {41 useGPUIfAvailable l "Use GPU if available" T Kronos_NoX.useGPUIfAvailable}
+ addUserKnob {26 text l " " T " "}
+ addUserKnob {7 morph l Morph t "Morphs between input 0 and input 1"}
+ addUserKnob {26 text_4 l " " T " "}
+ addUserKnob {26 ""}
+ addUserKnob {26 text_2 l " " T " "}
+ addUserKnob {41 first_frame l "frame range" T FrameRange2.first_frame}
+ addUserKnob {41 last_frame l "" -STARTLINE T FrameRange2.last_frame}
+ addUserKnob {41 reset -STARTLINE T FrameRange2.reset}
+ addUserKnob {26 text_1 l " " T " "}
+ addUserKnob {4 method l "Morph Method" t "Pick which method to use. They may both display artifacts in different areas, try both to see which one produces the best results for your specific morph." M {iDistort Kronos RIFE ""}}
+ method RIFE
+ addUserKnob {26 text_3 l " " T " "}
+ addUserKnob {20 Setting_Kronos l "Setting for Idistort/Kronos" n 1}
+ Setting_Kronos 0
+ addUserKnob {7 vectorDetail l "Vector Detail" t "Use this to adjust the density of the calculated motion vector field. Higher details capture finer movements, but take will longer to calculate." R 0.01 1}
+ vectorDetail 0.75
+ addUserKnob {7 strength l Strength t "Match Strength : Stonger values will match larger differences between the two plates." R 0 1.5}
+ strength 1.5
+ addUserKnob {20 endGroup n -1}
+ addUserKnob {20 setting_RIFE l "Setting for RIFE" n 1}
+ addUserKnob {26 outputFrameText l "Output Frame" T 1133.0}
+ addUserKnob {41 downrez l Downrez T RIFE.downrez}
+ addUserKnob {41 detail l Detail T RIFE.detail}
+ addUserKnob {41 filter l Filter T RIFE.filter}
+ addUserKnob {20 endGroup_1 l endGroup n -1}
+ addUserKnob {26 ""}
+ addUserKnob {26 copyright l "" +STARTLINE T "v1.1 - by Erwan Leroy - 2017-2022\nModify nsb 2024 (v03)"}
+}
+ BackdropNode {
+  inputs 0
+  name Backdrop1
+  tile_color 0x5b4e5658
+  label Zipping
+  note_font_size 40
+  xpos 600
+  ypos -55
+  bdwidth 180
+  bdheight 241
+ }
+ Input {
+  inputs 0
+  name Input1
+  xpos 1355
+  ypos -268
+  number 1
+ }
+ FrameRange {
+  first_frame {{parent.FrameRange2.knob.first_frame}}
+  last_frame {{parent.FrameRange2.knob.last_frame}}
+  time ""
+  name FrameRange3
+  xpos 1355
+  ypos -175
+ }
+ Dot {
+  name Dot3
+  tile_color 0xcccccc00
+  xpos 1389
+  ypos -72
+ }
+set N8bab0630 [stack 0]
+ Dot {
+  name Dot8
+  tile_color 0xcccccc00
+  xpos 1389
+  ypos 1115
+ }
+push $N8bab0630
+ Dot {
+  name Dot13
+  tile_color 0xcccccc00
+  xpos 1247
+  ypos -72
+ }
+ NoTimeBlur {
+  rounding floor
+  single false
+  name NoTimeBlur2
+  xpos 1213
+  ypos -16
+ }
+ Retime {
+  input.first 1001
+  input.first_lock true
+  input.last 1227
+  output.first 1001
+  output.last 1454
+  speed 0.5
+  before continue
+  after continue
+  filter none
+  time ""
+  name Retime2
+  label "x\[value input.first]-->x\[value output.first]\n\[if \{\[value speed] == 1\} then \{return \"\"\} else \{return \"spd \[value speed]\"\}]"
+  xpos 1213
+  ypos 23
+ }
+set N4f2ae460 [stack 0]
+ Input {
+  inputs 0
+  name Input0
+  xpos -24
+  ypos -272
+ }
+ FrameRange {
+  first_frame 1001
+  last_frame 1228
+  time ""
+  name FrameRange2
+  xpos -24
+  ypos -191
+ }
+ Dot {
+  name Dot4
+  tile_color 0xcccccc00
+  xpos 10
+  ypos -75
+ }
+set N4f29d820 [stack 0]
+ Dot {
+  name Dot14
+  tile_color 0xcccccc00
+  xpos 155
+  ypos -75
+ }
+ NoTimeBlur {
+  rounding floor
+  single false
+  name NoTimeBlur1
+  xpos 121
+  ypos -14
+ }
+ Retime {
+  input.first 1001
+  input.first_lock true
+  input.last 1218
+  output.first 1001
+  output.last 1436
+  speed 0.5
+  before continue
+  after continue
+  filter none
+  time ""
+  name Retime1
+  label "x\[value input.first]-->x\[value output.first]\n\[if \{\[value speed] == 1\} then \{return \"\"\} else \{return \"spd \[value speed]\"\}]"
+  xpos 121
+  ypos 23
+ }
+ Switch {
+  inputs 2
+  which {{(frame-1001)%2}}
+  name Switch1
+  xpos 650
+  ypos 35
+ }
+ Dot {
+  name Dot9
+  tile_color 0xcccccc00
+  xpos 684
+  ypos 124
+ }
+set N4f2a7d50 [stack 0]
+ Dot {
+  name Dot2
+  tile_color 0xcccccc00
+  xpos 985
+  ypos 124
+ }
+set N4f268630 [stack 0]
+ Dot {
+  name Dot6
+  note_font_size 42
+  note_font_color 0xffffffff
+  xpos 1155
+  ypos 124
+ }
+ RIFE.gizmo {
+  name RIFE
+  xpos 1121
+  ypos 277
+  useGPU {{parent.Kronos_NoX.Kronos1.useGPUIfAvailable}}
+  in {{parent.FrameRange2.knob.first_frame}}
+  out {{(parent.FrameRange2.knob.last_frame*2)-1000}}
+  timing Frame
+  timingFrame {{(frame-1001)*2+1001+parent.morph}}
+  outputFrame {{"\[python -execlocal n\\ =\\ nuke.thisNode()\\noutput_frame\\ =\\ nuke.expression(\\\"timing\\ ==\\ 0\\ ?\\ clamp(speed.integrate(in,\\ frame)\\ +\\ in,\\ in,\\ out)\\ :\\ timingFrame\\\")\\nuse_speed\\ =\\ n\\\[\\\"timing\\\"\\].getValue()\\ ==\\ 0\\nn\\\[\\\"timingFrame\\\"\\].setVisible(not\\ use_speed)\\nn\\\[\\\"speed\\\"\\].setVisible(use_speed)\\nn\\\[\\\"outputFrameText\\\"\\].setValue(str(round(output_frame,4)))\\nret\\ =\\ output_frame]"}}
+  downrez 1/2
+ }
+set N4f2dada0 [stack 0]
+ Dot {
+  name Dot5
+  note_font_size 42
+  note_font_color 0xffffffff
+  xpos 1155
+  ypos 718
+ }
+push $N4f268630
+ Group {
+  name Kronos_NoX
+  onCreate "n=nuke.thisNode()\nn\['vdetail'].setFlag(0x0000000000000004)\nn\['vsmooth'].setFlag(0x0000000000000004)\n"
+  xpos 951
+  ypos 280
+  addUserKnob {20 User}
+  addUserKnob {41 useGPUIfAvailable l "Use GPU if available" T Kronos1.useGPUIfAvailable}
+  addUserKnob {41 first_frame l "Input Range" T FrameRange1.first_frame}
+  addUserKnob {41 last_frame l "" -STARTLINE T FrameRange1.last_frame}
+  addUserKnob {41 reset -STARTLINE T FrameRange1.reset}
+  addUserKnob {26 channelstext l Channels T ""}
+  addUserKnob {22 chanrgba l "<font color=gray>rgba</font>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"chanrgba\").setLabel(\"<b>RGBA</b>\")\nk(\"chanall\").setLabel(\"<font color=gray>all</font>\")\nnuke.toNode(\"Remove1\")\[\"channels\"].setValue(\"rgba\")\nnuke.toNode(\"Copy1\")\[\"channels\"].setValue(\"rgba\")"}
+  addUserKnob {22 chanall l <b>ALL</b> -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"chanrgba\").setLabel(\"<font color=gray>rgba</font>\")\nk(\"chanall\").setLabel(\"<b>ALL</b>\")\nnuke.toNode(\"Remove1\")\[\"channels\"].setValue(\"all\")\nnuke.toNode(\"Copy1\")\[\"channels\"].setValue(\"all\")"}
+  addUserKnob {26 methodtext l Method T ""}
+  addUserKnob {22 mframe l "<font color=gray>Frame</font>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"mframe\").setLabel(\"<b>Frame</b>\")\nk(\"mblend\").setLabel(\"<font color=gray>Blend</font>\")\nk(\"mmotion\").setLabel(\"<font color=gray>Motion</font>\")\nk(\"method\").setValue(0)"}
+  addUserKnob {22 mblend l "<font color=gray>Blend</font>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"mframe\").setLabel(\"<font color=gray>Frame</font>\")\nk(\"mblend\").setLabel(\"<b>Blend</b>\")\nk(\"mmotion\").setLabel(\"<font color=gray>Motion</font>\")\nk(\"method\").setValue(1)"}
+  addUserKnob {22 mmotion l <b>Motion</b> -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"mframe\").setLabel(\"<font color=gray>Frame</font>\")\nk(\"mblend\").setLabel(\"<font color=gray>Blend</font>\")\nk(\"mmotion\").setLabel(\"<b>Motion</b>\")\nk(\"method\").setValue(2)"}
+  addUserKnob {3 method l "" -STARTLINE +INVISIBLE}
+  method 2
+  addUserKnob {26 timingtext l Timing T ""}
+  addUserKnob {22 tout l "<font color=gray>Output Speed</font>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"tout\").setLabel(\"<b>Output Speed</b>\")\nk(\"tin\").setLabel(\"<font color=gray>Input Speed</font>\")\nk(\"tframe\").setLabel(\"<font color=gray>Frame</font>\")\nk(\"timing\").setValue(0)\nn.knobs()\['outspeed'].setVisible(True)\nn.knobs()\['inspeed'].setVisible(False)\nn.knobs()\['timeframe'].setVisible(False)\n\n"}
+  addUserKnob {22 tin l "<font color=gray>Input Speed</font>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"tout\").setLabel(\"<font color=gray>Output Speed</font>\")\nk(\"tin\").setLabel(\"<b>Input Speed</b>\")\nk(\"tframe\").setLabel(\"<font color=gray>Frame</font>\")\nk(\"timing\").setValue(1)\nn.knobs()\['outspeed'].setVisible(False)\nn.knobs()\['inspeed'].setVisible(True)\nn.knobs()\['timeframe'].setVisible(False)"}
+  addUserKnob {22 tframe l <b>Frame</b> -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"tout\").setLabel(\"<font color=gray>Output Speed</font>\")\nk(\"tin\").setLabel(\"<font color=gray>Input Speed</font>\")\nk(\"tframe\").setLabel(\"<b>Frame</b>\")\nk(\"timing\").setValue(2)\nn.knobs()\['outspeed'].setVisible(False)\nn.knobs()\['inspeed'].setVisible(False)\nn.knobs()\['timeframe'].setVisible(True)"}
+  addUserKnob {3 timing l "" -STARTLINE +INVISIBLE}
+  timing 2
+  addUserKnob {16 outspeed l "Output Speed" +HIDDEN}
+  outspeed 0.5
+  addUserKnob {16 inspeed l "Input Speed" +HIDDEN}
+  inspeed 0.5
+  addUserKnob {16 timeframe l Frame R 1001 2000}
+  timeframe {{(frame-1001)*2+1001+parent.morph}}
+  addUserKnob {26 motiontext l Motion T " "}
+  addUserKnob {22 mregularized l <b>Regularized</b> -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"mlocal\").setLabel(\"<font color=gray>Local</font>\")\nk(\"mregularized\").setLabel(\"<b>Regularized</b>\")\nk(\"motionmethod\").setValue(0)\nn.knobs()\['vstrength'].setVisible(True)\nn.knobs()\['vsmooth'].setVisible(False)"}
+  addUserKnob {22 mlocal l "<font color=gray>Local</font>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"mlocal\").setLabel(\"<b>Local</b>\")\nk(\"mregularized\").setLabel(\"<font color=gray>Regularized</font>\")\nk(\"motionmethod\").setValue(1)\nn.knobs()\['vstrength'].setVisible(False)\nn.knobs()\['vsmooth'].setVisible(True)"}
+  addUserKnob {3 motionmethod l "" -STARTLINE +INVISIBLE}
+  addUserKnob {7 vdetail l "       Vector Detail" R 0.01 1}
+  vdetail {{parent.vectorDetail}}
+  addUserKnob {7 vstrength l Strength R 0 1.5}
+  vstrength {{parent.strength}}
+  addUserKnob {7 vsmooth l Smoothness +HIDDEN R 0.01 1}
+  vsmooth 0.5
+  addUserKnob {26 filtertext l Filter T ""}
+  addUserKnob {22 filter0 l <b>Bilinear</b> -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"filter0\").setLabel(\"<b>Bilinear</b>\")\nk(\"filter1\").setLabel(\"<font color=gray>Lanczos4</font>\")\nk(\"filter2\").setLabel(\"<font color=gray>Lanczos6</font>\")\nk(\"filter\").setValue(0)"}
+  addUserKnob {22 filter1 l "<font color=gray>Lanczos4</font>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"filter0\").setLabel(\"<font color=gray>Bilinear</font>\")\nk(\"filter1\").setLabel(\"<b>Lanczos4</b>\")\nk(\"filter2\").setLabel(\"<font color=gray>Lanczos6</font>\")\nk(\"filter\").setValue(1)"}
+  addUserKnob {22 filter2 l "<font color=gray>Lanczos6</font>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nk(\"filter0\").setLabel(\"<font color=gray>Bilinear</font>\")\nk(\"filter1\").setLabel(\"<font color=gray>Lanczos4</font>\")\nk(\"filter2\").setLabel(\"<b>Lanczos6</b>\")\nk(\"filter\").setValue(2)"}
+  addUserKnob {3 filter l "" -STARTLINE +INVISIBLE}
+  addUserKnob {20 shuttergroup l Shutter n 1}
+  shuttergroup 0
+  addUserKnob {3 ssamples l "Shutter Samples"}
+  ssamples 1
+  addUserKnob {26 autotext l "      Automatic Shutter Time" -STARTLINE T " "}
+  addUserKnob {22 autoswitch l "<font color=gray>on / </font><b>OFF</b>" -STARTLINE T "n=nuke.thisNode()\nk=n.knob\nch=k(\"autocheck\").getValue()\nif ch==0:\n  k(\"autoswitch\").setLabel(\"<b>ON</b><font color=gray> / off</font>\")\n  k(\"autocheck\").setValue(True)\n  n.knobs()\['stime'].setEnabled(False)\nelse:\n  k(\"autoswitch\").setLabel(\"<font color=gray>on / </font><b>OFF</b>\")\n  k(\"autocheck\").setValue(False)\n  n.knobs()\['stime'].setEnabled(True)"}
+  addUserKnob {6 autocheck -STARTLINE +INVISIBLE}
+  addUserKnob {7 stime l "Shutter Time" R 0 3}
+  addUserKnob {6 farm l "Motion Blur On Farm Only" +STARTLINE}
+  addUserKnob {20 endGroup n -1}
+  addUserKnob {6 flicker l "Flicker Compensation" +STARTLINE}
+  addUserKnob {6 legacy l "Legacy Mode" +STARTLINE}
+ }
+  Input {
+   inputs 0
+   name Input1
+   xpos -504
+   ypos 120
+  }
+  Dot {
+   name Dot1
+   xpos -470
+   ypos 181
+  }
+set N4f0ccc50 [stack 0]
+  Remove {
+   operation keep
+   name Remove1
+   xpos -757
+   ypos 237
+  }
+  Kronos {
+   useGPUIfAvailable false
+   input.first {{parent.FrameRange1.first_frame}}
+   input.last {{parent.FrameRange1.last_frame}}
+   retimedChannels all
+   interpolation {{parent.method}}
+   timing2 {{parent.timing}}
+   timingOutputSpeed {{parent.outspeed}}
+   timingInputSpeed {{parent.inspeed}}
+   timingFrame2 {{parent.timeframe}}
+   motionEstimation {{parent.motionmethod}}
+   vectorDetailLocal {{parent.vdetail}}
+   smoothnessLocal {{parent.vsmooth}}
+   vectorDetailReg {{parent.vdetail}}
+   strengthReg {{parent.vstrength}}
+   resampleType {{parent.filter}}
+   Shutter 1
+   shutterSamples {{fsamples}}
+   shutterTime {{parent.stime}}
+   autoShutterTime {{parent.autocheck}}
+   Advanced 1
+   flickerCompensation {{parent.flicker}}
+   legacyModeNuke9 {{parent.legacy}}
+   name Kronos1
+   xpos -640
+   ypos 329
+   addUserKnob {20 User}
+   addUserKnob {3 fsamples l samples}
+   fsamples {{"parent.farm?\$gui?1:parent.ssamples:parent.ssamples"}}
+  }
+push $N4f0ccc50
+  Copy {
+   inputs 2
+   channels all
+   name Copy1
+   xpos -504
+   ypos 388
+  }
+  Output {
+   name Output1
+   xpos -504
+   ypos 502
+  }
+push $N4f0ccc50
+  FrameRange {
+   first_frame {{parent.parent.FrameRange2.knob.first_frame}}
+   last_frame {{(parent.parent.FrameRange2.knob.last_frame*2)-1000}}
+   time ""
+   name FrameRange1
+   xpos -639
+   ypos 177
+  }
+ end_group
+ Dot {
+  name Dot12
+  tile_color 0xcccccc00
+  xpos 985
+  ypos 721
+ }
+push $N4f2a7d50
+ Dot {
+  name Dot10
+  tile_color 0xcccccc00
+  xpos 415
+  ypos 124
+ }
+ VectorGenerator {
+  motionEstimation Regularized
+  vectorDetailReg {{parent.vectorDetail}}
+  strengthReg {{parent.strength}}
+  name VectorGenerator1
+  xpos 381
+  ypos 279
+ }
+ Dot {
+  name Dot1
+  tile_color 0xcccccc00
+  xpos 415
+  ypos 350
+ }
+set N4ef28370 [stack 0]
+ Shuffle {
+  in backward
+  blue black
+  alpha black
+  name Shuffle2
+  label "in \[value in]-->out \[value out]"
+  xpos 217
+  ypos 340
+ }
+ TimeOffset {
+  time_offset -1
+  time ""
+  name TimeOffset2
+  label "\[value time_offset]"
+  xpos 217
+  ypos 484
+ }
+push $N4ef28370
+ Shuffle {
+  in forward
+  blue black
+  alpha black
+  name Shuffle1
+  label "in \[value in]-->out \[value out]"
+  xpos 560
+  ypos 340
+ }
+ TimeOffset {
+  time_offset 1
+  time ""
+  name TimeOffset1
+  label "\[value time_offset]"
+  xpos 560
+  ypos 414
+ }
+push $N4ef28370
+ Copy {
+  inputs 2
+  from0 forward.u
+  to0 forward.u
+  from1 forward.v
+  to1 forward.v
+  bbox B
+  name Copy1
+  xpos 381
+  ypos 408
+ }
+ Copy {
+  inputs 2
+  from0 backward.u
+  to0 backward.u
+  from1 backward.v
+  to1 backward.v
+  bbox B
+  name Copy2
+  xpos 381
+  ypos 478
+ }
+set N4ef70ac0 [stack 0]
+ Retime {
+  input.first 1000
+  input.first_lock true
+  input.last 1002
+  output.first 1000
+  output.last 1001
+  speed 2
+  before continue
+  after continue
+  filter none
+  time ""
+  name Retime4
+  label "x\[value input.first]-->x\[value output.first]\n\[if \{\[value speed] == 1\} then \{return \"\"\} else \{return \"spd \[value speed]\"\}]"
+  xpos 459
+  ypos 564
+ }
+ Remove {
+  channels backward
+  name Remove2
+  xpos 459
+  ypos 630
+ }
+ IDistort {
+  uv forward
+  uv_scale {{1-parent.morph}}
+  name IDistort2
+  xpos 459
+  ypos 684
+ }
+push $N4ef70ac0
+ Retime {
+  input.first 1001
+  input.first_lock true
+  input.last 1436
+  output.first 1001
+  output.last 1218
+  speed 2
+  before continue
+  after continue
+  filter none
+  time ""
+  name Retime3
+  label "x\[value input.first]-->x\[value output.first]\n\[if \{\[value speed] == 1\} then \{return \"\"\} else \{return \"spd \[value speed]\"\}]"
+  xpos 308
+  ypos 560
+ }
+ Remove {
+  channels forward
+  name Remove1
+  xpos 308
+  ypos 629
+ }
+ IDistort {
+  uv backward
+  uv_scale {{parent.morph}}
+  name IDistort1
+  xpos 308
+  ypos 689
+ }
+ Dissolve {
+  inputs 2
+  which {{parent.morph}}
+  name Dissolve1
+  xpos 379
+  ypos 759
+ }
+ Dot {
+  name Dot11
+  tile_color 0xcccccc00
+  xpos 413
+  ypos 858
+ }
+ Switch {
+  inputs 3
+  which {{parent.method}}
+  name Switch3
+  xpos 627
+  ypos 907
+ }
+push $N4f29d820
+ Dot {
+  name Dot7
+  tile_color 0xcccccc00
+  xpos 10
+  ypos 1115
+ }
+ Switch {
+  inputs 3
+  which {{parent.morph<=0?0:parent.morph>=1?2:1}}
+  name Switch2
+  xpos 627
+  ypos 1111
+ }
+ Output {
+  name Output1
+  xpos 627
+  ypos 1205
+ }
+push $N4f2dada0
+push $N4f2ae460
+ Viewer {
+  inputs 2
+  frame 1195
+  frame_range 1001-1454
+  gain 4.5
+  viewerProcess "sRGB (default)"
+  monitorOutNDISenderName "NukeX - TPS_006_3200_comp_v018 - Viewer1"
+  name Viewer1
+  xpos 1201
+  ypos 436
+ }
+end_group
