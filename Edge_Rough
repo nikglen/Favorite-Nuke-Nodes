@@ -1,0 +1,619 @@
+set cut_paste_input [stack 0]
+version 14.1 v8
+push $cut_paste_input
+Group {
+ name Roughen_N2
+ tile_color 0xb6ffff
+ label "View : \[value View]"
+ selected true
+ xpos 4067
+ ypos 1986
+ addUserKnob {20 Roughen_N}
+ addUserKnob {26 text_7 l info: T "can be use on alpha as a edge roughen, \ncloud or liquid effect, Or on rbg as a \naqua, pastel or heat distort effect."}
+ addUserKnob {26 text_13 l " "}
+ addUserKnob {20 group_preset l PRESETS n 1}
+ group_preset 0
+ addUserKnob {20 group_Edge_Roughen l Edge_Roughen n 1}
+ addUserKnob {41 python_button_sharp_small_noise1_1 l "<span style=\"color:#FF8C00\">Sharp_Small" T NoOp2.python_button_sharp_small_noise1_1}
+ addUserKnob {41 python_button_sharp_medium l "<span style=\"color:#FF8C00\">Sharp_Medium" -STARTLINE T NoOp2.python_button_sharp_medium}
+ addUserKnob {41 python_button_sharp_Medium_2 l "<span style=\"color:#FF8C00\">Sharp_Medium2" -STARTLINE T NoOp2.python_button_sharp_Medium_2}
+ addUserKnob {41 python_button_sharp_large_noise1 l "<span style=\"color:#FF8C00\">Soft_Large" T NoOp2.python_button_sharp_large_noise1}
+ addUserKnob {41 python_button_Sharp_Large l "<span style=\"color:#FF8C00\">Sharp_Large" -STARTLINE T NoOp2.python_button_Sharp_Large}
+ addUserKnob {41 python_button_sharp_Xlarge l "<span style=\"color:#FF8C00\">Sharp_Xlarge" -STARTLINE T NoOp2.python_button_sharp_Xlarge}
+ addUserKnob {41 python_button_sharp_exploded_1 l "<span style=\"color:#FF8C00\">Exploded" T NoOp2.python_button_sharp_exploded_1}
+ addUserKnob {41 python_button_sharp_exploded_2 l "<span style=\"color:#FF8C00\">Exploded_2" -STARTLINE T NoOp2.python_button_sharp_exploded_2}
+ addUserKnob {20 endGroup_2_1 l endGroup n -1}
+ addUserKnob {20 group l "Liquid Distort" n 1}
+ addUserKnob {41 python_button_liquid l "<span style=\"color:#00FFFF\">Liquid_sharp" T NoOp2.python_button_liquid}
+ addUserKnob {41 python_button_Liquid_large l "<span style=\"color:#00FFFF\">Liquid_large" -STARTLINE T NoOp2.python_button_Liquid_large}
+ addUserKnob {41 python_button l "<span style=\"color:#00FFFF\">Liquid_Sticky  <span style=\"color:#FFFF00\"> (SlowAnim)" -STARTLINE T NoOp2.python_button}
+ addUserKnob {20 endGroup_3_1 l endGroup n -1}
+ addUserKnob {20 group_cloud l "Cloud Distort" n 1}
+ addUserKnob {41 python_button_Small_Cloud l "<span style=\"color:#ADD8E6\">Small_Cloud" T NoOp2.python_button_Small_Cloud}
+ addUserKnob {41 python_button_Mid_Cloud_sharp l "<span style=\"color:#ADD8E6\">Mid_Cloud_sharp" -STARTLINE T NoOp2.python_button_Mid_Cloud_sharp}
+ addUserKnob {41 python_button_Mid_Cloud_soft l "<span style=\"color:#ADD8E6\">Mid_Cloud_soft" -STARTLINE T NoOp2.python_button_Mid_Cloud_soft}
+ addUserKnob {41 Large_Cloud_SlowAnim l "<span style=\"color:#ADD8E6\">Large_Cloud <span style=\"color:#FFFF00\"> (SlowAnim)" T NoOp2.Large_Cloud_SlowAnim}
+ addUserKnob {20 endGroup_1_1 l endGroup n -1}
+ addUserKnob {20 endGroup n -1}
+ addUserKnob {41 Cascading_dropdown_presets l PRESETS T NoOp2.Cascading_dropdown_presets}
+ addUserKnob {26 text_5 l " " T " "}
+ addUserKnob {41 channels T IDistort2.channels}
+ addUserKnob {26 text_4 l " " T " "}
+ addUserKnob {41 uv_scale l Noise_strength T NoOp2.uv_scale}
+ addUserKnob {26 text l " " T " "}
+ addUserKnob {41 PositiveNoise_red l "Noise_size   <span style=\"color:#FF0000\"> (Positive_red)" T NoOp2.PositiveNoise_red}
+ addUserKnob {41 PositiveNoise_green l "Noise_size <span style=\"color:#32CD32\"> (Positive_green)" T NoOp2.PositiveNoise_green}
+ addUserKnob {41 NegativeNoise_red l "Noise_size<span style=\"color:#FF0000\"> (Negative_red)" T NoOp2.NegativeNoise_red}
+ addUserKnob {41 NegativeNoise_Green l "Noise_size<span style=\"color:#32CD32\"> (Negative_Green)" T NoOp2.NegativeNoise_Green}
+ addUserKnob {20 noise_setting n 1}
+ noise_setting 0
+ addUserKnob {41 Green_amound l "Noise Amound <span style=\"color:#32CD32\">Green " T NoOp2.Green_amound}
+ addUserKnob {41 Red_amound l " Noise Amound <span style=\"color:#FF0000\">Red" T NoOp2.Red_amound}
+ addUserKnob {41 Noise_lacunity T NoOp2.Noise_lacunity}
+ addUserKnob {41 Noise_Octaves T NoOp2.Noise_Octaves}
+ addUserKnob {20 endGroup_2 l endGroup n -1}
+ addUserKnob {26 text_9 l " " T " "}
+ addUserKnob {26 text_12 l " "}
+ addUserKnob {41 Blur_noise T NoOp2.Blur_noise}
+ addUserKnob {41 Blur_in l "Blur spread (cloud)" T NoOp2.Blur_in}
+ addUserKnob {26 text_8 l " "}
+ addUserKnob {20 group_2 l "ANIMATE NOISE" n 1}
+ addUserKnob {26 text_7_2 l "anim noise" T " "}
+ addUserKnob {41 NO_Animation -STARTLINE T NoOp2.NO_Animation}
+ addUserKnob {41 Slow_anim -STARTLINE T NoOp2.Slow_anim}
+ addUserKnob {41 Mediun_anim -STARTLINE T NoOp2.Mediun_anim}
+ addUserKnob {41 Fast_anim -STARTLINE T NoOp2.Fast_anim}
+ addUserKnob {26 text_10 l " " T " "}
+ addUserKnob {41 Anim_Green l "Anim_speed <span style=\"color:#32CD32\">Green" T NoOp2.Anim_Green}
+ addUserKnob {41 Reverse_anim_direction_Green l "Reverse_anim_direction <span style=\"color:#32CD32\">Green" T NoOp2.Reverse_anim_direction_Green}
+ addUserKnob {41 Anim_Red l "Anim_speed <span style=\"color:#FF0000\">Red" T NoOp2.Anim_Red}
+ addUserKnob {41 Reverse_anim_direction_Red l "Reverse_anim_direction <span style=\"color:#FF0000\">Red" T NoOp2.Reverse_anim_direction_Red}
+ addUserKnob {26 text_2 l " " T " "}
+ addUserKnob {20 endGroup_3 l endGroup n -1}
+ addUserKnob {26 text_11 l " "}
+ addUserKnob {41 View l Output T NoOp2.View}
+ addUserKnob {26 text_3 l " " T " "}
+ addUserKnob {26 text_6 l " " T "nicksb3d@gmail.com V2.1 (2024)"}
+ addUserKnob {20 Transform_tab l "TRANSFORM / 2D TRACK (matchmove)" t #C71585}
+ addUserKnob {20 group_1 l "TRANSFORM / 2D TRACK" n 1}
+ addUserKnob {41 Ratio T NoOp2.Ratio}
+ addUserKnob {41 rotate T NoOp2.rotate}
+ addUserKnob {41 tracker l 2D_TRANSFORM T NoOp2.tracker}
+ addUserKnob {26 text_1 l " " -STARTLINE T "(PASTED TRACKER INFO)"}
+ addUserKnob {20 endGroup_1 l endGroup n -1}
+}
+ Input {
+  inputs 0
+  name B
+  xpos 509
+  ypos 195
+  addUserKnob {20 User}
+ }
+ Dot {
+  name Dot371
+  xpos 543
+  ypos 453
+ }
+set N4eb77f30 [stack 0]
+ Dot {
+  name Dot372
+  xpos 86
+  ypos 453
+ }
+ Crop {
+  box {0 0 {width} {height}}
+  name Crop13
+  label "\[value knob.box.r] x \[value knob.box.t]\nInput w.h"
+  note_font "DejaVu Sans"
+  xpos 52
+  ypos 482
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 44c17e02-a17a-11e8-aa1e-3085a9951cec
+ }
+ Shuffle2 {
+  fromInput1 {{0} B}
+  fromInput2 {{0} B}
+  mappings "4 black -1 -1 rgba.red 0 0 black -1 -1 rgba.green 0 1 black -1 -1 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle40
+  label "in : \[knob in]"
+  xpos 52
+  ypos 713
+ }
+set N4eb8b7b0 [stack 0]
+ Noise {
+  output {rgba.red -rgba.green -rgba.blue rgba.alpha}
+  size {{(parent.NoOp2.NegativeNoise_red)*parent.NoOp2.Multiply} {(parent.NoOp2.NegativeNoise_red)*(parent.NoOp2.Ratio)*parent.NoOp2.Multiply}}
+  zoffset {{parent.NoOp2.Z_Red}}
+  octaves {{parent.NoOp2.Noise_Octaves}}
+  lacunarity {{parent.NoOp2.Noise_lacunity}}
+  gain {{0.5/parent.NoOp2.Red_Noise_sharpness}}
+  gamma {{0.5*parent.NoOp2.Red_amound}}
+  translate {{parent.NoOp2.tracker} {parent.NoOp2.tracker}}
+  rotate {{parent.NoOp2.rotate}}
+  center {{parent.Crop13.box.r/2} {parent.Crop13.box.t/2}}
+  color -1
+  name NegativeNoise_red
+  xpos -28
+  ypos 813
+ }
+ Noise {
+  output {-rgba.red rgba.green -rgba.blue rgba.alpha}
+  size {{(parent.NoOp2.NegativeNoise_Green)*parent.NoOp2.Multiply} {((parent.NoOp2.NegativeNoise_Green)*(parent.NoOp2.Ratio))*parent.NoOp2.Multiply}}
+  zoffset {{parent.NoOp2.Z_Green*20}}
+  octaves {{parent.NoOp2.Noise_Octaves}}
+  lacunarity {{parent.NoOp2.Noise_lacunity}}
+  gain {{0.5/parent.NoOp2.Green_Noise_sharpness}}
+  gamma {{0.5*parent.NoOp2.Green_amound}}
+  translate {{parent.NoOp2.tracker*parent.NoOp2.Multiply} {parent.NoOp2.tracker*parent.NoOp2.Multiply}}
+  rotate {{parent.NoOp2.rotate}}
+  center {{parent.Crop13.box.r/2} {parent.Crop13.box.t/2}}
+  color -1
+  name NegativeNoise_Green
+  xpos -28
+  ypos 914
+ }
+set N4eba9ad0 [stack 0]
+ Dot {
+  name Dot370
+  xpos 6
+  ypos 1022
+ }
+push $N4eb8b7b0
+ Noise {
+  output {rgba.red -rgba.green -rgba.blue none}
+  opacity 10
+  size {{(parent.NoOp2.PositiveNoise_red)*parent.NoOp2.Multiply} {((parent.NoOp2.PositiveNoise_red)*(parent.NoOp2.Ratio))*parent.NoOp2.Multiply}}
+  zoffset {{parent.NoOp2.Z_Red}}
+  octaves {{parent.NoOp2.Noise_Octaves}}
+  lacunarity {{parent.NoOp2.Noise_lacunity}}
+  gain {{0.5/parent.NoOp2.Red_Noise_sharpness}}
+  gamma {{0.5*parent.NoOp2.Red_amound}}
+  translate {{parent.NoOp2.tracker} {parent.NoOp2.tracker}}
+  rotate {{parent.NoOp2.rotate}}
+  center {{parent.Crop13.box.r/2} {parent.Crop13.box.t/2}}
+  name PositiveNoise_red
+  xpos 134
+  ypos 816
+ }
+ Noise {
+  output {-rgba.red rgba.green -rgba.blue rgba.alpha}
+  size {{(parent.NoOp2.PositiveNoise_green)*parent.NoOp2.Multiply} {((parent.NoOp2.PositiveNoise_green)*(parent.NoOp2.Ratio))*parent.NoOp2.Multiply}}
+  zoffset {{parent.NoOp2.Z_Green}}
+  octaves {{parent.NoOp2.Noise_Octaves}}
+  lacunarity {{parent.NoOp2.Noise_lacunity}}
+  gain {{0.5/parent.NoOp2.Green_Noise_sharpness}}
+  gamma {{0.5*parent.NoOp2.Green_amound}}
+  translate {{parent.NoOp2.tracker} {parent.NoOp2.tracker}}
+  rotate {{parent.NoOp2.rotate}}
+  center {{parent.Crop13.box.r/2} {parent.Crop13.box.t/2}}
+  name PositiveNoise_green
+  xpos 134
+  ypos 916
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge89
+  xpos 134
+  ypos 1018
+ }
+ Blur {
+  size {{parent.NoOp2.Blur_noise*parent.NoOp2.Multiply}}
+  name Blur33
+  label "Size : \[knob size]"
+  xpos 134
+  ypos 1104
+ }
+ Dot {
+  name Dot369
+  xpos 168
+  ypos 1206
+ }
+set N4ea0e9d0 [stack 0]
+ Dot {
+  name Dot1
+  note_font_size 42
+  note_font_color 0xffffffff
+  xpos 168
+  ypos 1424
+ }
+set N4ea13c80 [stack 0]
+push $N4ea0e9d0
+push $N4eb77f30
+ Blur {
+  size {{parent.NoOp2.Blur_in*parent.NoOp2.Multiply}}
+  name Blur63
+  label "Size : \[knob size]"
+  xpos 509
+  ypos 1102
+ }
+ ShuffleCopy {
+  inputs 2
+  alpha alpha2
+  black red
+  white green
+  red2 blue
+  green2 alpha
+  out2 motion
+  name ShuffleCopy4
+  xpos 509
+  ypos 1202
+ }
+ IDistort {
+  uv motion
+  uv_scale {{parent.NoOp2.uv_scale*parent.NoOp2.Multiply} {parent.NoOp2.uv_scale*parent.NoOp2.Multiply}}
+  name IDistort2
+  xpos 509
+  ypos 1299
+ }
+set N4ea37550 [stack 0]
+ ContactSheet {
+  inputs 2
+  width {{parent.Crop13.box.r*2}}
+  height {{parent.Crop13.box.t}}
+  rows 1
+  columns 2
+  name ContactSheet1
+  xpos 322
+  ypos 1360
+ }
+push $N4ea13c80
+push $N4ea37550
+ Switch {
+  inputs 3
+  which {{parent.NoOp2.View}}
+  name Switch1
+  xpos 509
+  ypos 1420
+ }
+ Output {
+  name Output1
+  xpos 509
+  ypos 1563
+ }
+ NoOp {
+  inputs 0
+  name NoOp2
+  knobChanged "import nuke\n\ndef set_preset_values():\n    # Define your preset values here\n    presets = \{\n        \"Edge Roughen/Small_Sharp\": \{\n            \"uv_scale\": 200,\n            \"PositiveNoise_red\": 3,\n            \"PositiveNoise_green\": 3,\n            \"NegativeNoise_red\": 3,\n            \"NegativeNoise_Green\": 3,\n            \"Green_amound\": 1,\n            \"Red_amound\": 1,\n            \"Green_Noise_sharpness\": 1,\n            \"Red_Noise_sharpness\": 1,\n            \"Noise_lacunity\": 2,\n            \"Noise_Octaves\": 10,\n            \"Anim_Green\": 0,\n            \"Reverse_anim_direction_Green\": 0,\n            \"Anim_Red\": 0,\n            \"Reverse_anim_direction_Red\": 0,\n            \"Ratio\": 1,\n            \"rotate\": 0,\n            \"Blur_noise\": 0,\n            \"Blur_in\": 0,\n        \},\n        \"Edge Roughen/Sharp_Medium\": \{\n            \"uv_scale\": 150,\n            \"PositiveNoise_red\": 30,\n            \"PositiveNoise_green\": 20,\n            \"NegativeNoise_red\": 30,\n            \"NegativeNoise_Green\": 10,\n            \"Green_amound\": 1,\n            \"Red_amound\": 1,\n            \"Green_Noise_sharpness\": 1,\n            \"Red_Noise_sharpness\": 1,\n            \"Noise_lacunity\": 2,\n            \"Noise_Octaves\": 10,\n            \"Anim_Green\": 0,\n            \"Reverse_anim_direction_Green\": 0,\n            \"Anim_Red\": 0,\n            \"Reverse_anim_direction_Red\": 0,\n            \"Ratio\": 1,\n            \"rotate\": 0,\n            \"Blur_noise\": 0,\n            \"Blur_in\": 10,\n        \},\n        \"Edge Roughen/Sharp_Medium2\": \{\n            \"uv_scale\": 300,\n            \"PositiveNoise_red\": 270,\n            \"PositiveNoise_green\": 0,\n            \"NegativeNoise_red\": 426,\n            \"NegativeNoise_Green\": 290,\n            \"Green_amound\": 1,\n            \"Red_amound\": 1,\n            \"Green_Noise_sharpness\": 1,\n            \"Red_Noise_sharpness\": 1,\n            \"Noise_lacunity\": 2,\n            \"Noise_Octaves\": 10,\n            \"Anim_Green\": 0,\n            \"Reverse_anim_direction_Green\": 0,\n            \"Anim_Red\": 0,\n            \"Reverse_anim_direction_Red\": 0,\n            \"Ratio\": 1,\n            \"rotate\": 0,\n            \"Blur_noise\": 0,\n            \"Blur_in\": 0,\n         \},\n        \"Edge Roughen/Soft_Large\": \{\n            \"uv_scale\": 170,\n            \"PositiveNoise_red\": 285,\n            \"PositiveNoise_green\": 365,\n            \"NegativeNoise_red\": 410,\n            \"NegativeNoise_Green\": 395,\n            \"Green_amound\": 1,\n            \"Red_amound\": 1,\n            \"Green_Noise_sharpness\": 1,\n            \"Red_Noise_sharpness\": 1,\n            \"Noise_lacunity\": 2,\n            \"Noise_Octaves\": 10,\n            \"Anim_Green\": 0,\n            \"Reverse_anim_direction_Green\": 0,\n            \"Anim_Red\": 0,\n            \"Reverse_anim_direction_Red\": 0,\n            \"Ratio\": 1,\n            \"rotate\": 0,\n            \"Blur_noise\": 100,\n            \"Blur_in\": 0,\n        \},\n        \"Edge Roughen/Sharp_Large\": \{\n            \"uv_scale\": 600,\n            \"PositiveNoise_red\": 270,\n            \"PositiveNoise_green\": 130,\n            \"NegativeNoise_red\": 354,\n            \"NegativeNoise_Green\": 407,\n            \"Green_amound\": 1,\n            \"Red_amound\": 1,\n            \"Green_Noise_sharpness\": 1,\n            \"Red_Noise_sharpness\": 1,\n            \"Noise_lacunity\": 2,\n            \"Noise_Octaves\": 5,\n            \"Anim_Green\": 0,\n            \"Reverse_anim_direction_Green\": 0,\n            \"Anim_Red\": 0,\n            \"Reverse_anim_direction_Red\": 0,\n            \"Ratio\": 1,\n            \"rotate\": 0,\n            \"Blur_noise\": 10,\n            \"Blur_in\": 50,\n        \},\n         \"Edge Roughen/Sharp_XLarge\": \{\n            \"uv_scale\": 800,\n            \"PositiveNoise_red\": 449,\n            \"PositiveNoise_green\": 456,\n            \"NegativeNoise_red\": 129,\n            \"NegativeNoise_Green\": 0,\n            \"Green_amound\": 1,\n            \"Red_amound\": 1,\n            \"Green_Noise_sharpness\": 1,\n            \"Red_Noise_sharpness\": 1,\n            \"Noise_lacunity\": 2,\n            \"Noise_Octaves\": 10,\n            \"Anim_Green\": 0,\n            \"Reverse_anim_direction_Green\": 0,\n            \"Anim_Red\": 0,\n            \"Reverse_anim_direction_Red\": 0,\n            \"Ratio\": 1,\n            \"rotate\": 0,\n            \"Blur_noise\": 0,\n            \"Blur_in\": 0,\n        \},\n        \"Edge Roughen/Exploded\": \{\n            \"uv_scale\": 3000,\n            \"PositiveNoise_red\": 270,\n            \"PositiveNoise_green\": 130,\n            \"NegativeNoise_red\": 354,\n            \"NegativeNoise_Green\": 290,\n            \"Green_amound\": 1,\n            \"Red_amound\": 1,\n            \"Green_Noise_sharpness\": 1,\n            \"Red_Noise_sharpness\": 1,\n            \"Noise_lacunity\": 2,\n            \"Noise_Octaves\": 10,\n            \"Anim_Green\": 0,\n            \"Reverse_anim_direction_Green\": 0,\n            \"Anim_Red\": 0,\n            \"Reverse_anim_direction_Red\": 0,\n            \"Ratio\": 1,\n            \"rotate\": 0,\n            \"Blur_noise\": 0,\n            \"Blur_in\": 0,\n        \},\n        \"Edge Roughen/Exploded2\": \{\n            \"uv_scale\": 2000,\n            \"PositiveNoise_red\": 396,\n            \"PositiveNoise_green\": 471,\n            \"NegativeNoise_red\": 85,\n            \"NegativeNoise_Green\": 407,\n            \"Green_amound\": 1,\n            \"Red_amound\": 1,\n            \"Green_Noise_sharpness\": 1,\n            \"Red_Noise_sharpness\": 1,\n            \"Noise_lacunity\": 3,\n            \"Noise_Octaves\": 10,\n            \"Anim_Green\": 0,\n            \"Reverse_anim_direction_Green\": 0,\n            \"Anim_Red\": 0,\n            \"Reverse_anim_direction_Red\": 0,\n            \"Ratio\": 1,\n            \"rotate\": 0,\n            \"Blur_noise\": 10,\n            \"Blur_in\": 200,\n        \},\n         \"Liquid_Distort/Liquid_Sharp\": \{\n            \"uv_scale\": 1600,\n            \"PositiveNoise_red\": 128,\n            \"PositiveNoise_green\": 214,\n            \"NegativeNoise_red\": 72,\n            \"NegativeNoise_Green\": 34,\n            \"Green_amound\": 1,\n            \"Red_amound\": 1,\n            \"Green_Noise_sharpness\": 1,\n            \"Red_Noise_sharpness\": 1,\n            \"Noise_lacunity\": 2,\n            \"Noise_Octaves\": 10,\n            \"Anim_Green\": 0,\n            \"Reverse_anim_direction_Green\": 0,\n            \"Anim_Red\": 0,\n            \"Reverse_anim_direction_Red\": 0,\n            \"Ratio\": 1,\n            \"rotate\": 0,\n            \"Blur_noise\": 84,\n            \"Blur_in\": 40,\n        \},\n        \"Liquid_Distort/Liquid_Sharp_Large\": \{\n            \"uv_scale\": 1300,\n            \"PositiveNoise_red\": 465,\n            \"PositiveNoise_green\": 451,\n            \"NegativeNoise_red\": 371,\n            \"NegativeNoise_Green\": 316,\n            \"Green_amound\": 1,\n            \"Red_amound\": 1,\n            \"Green_Noise_sharpness\": 1,\n            \"Red_Noise_sharpness\": 1,\n            \"Noise_lacunity\": 2,\n            \"Noise_Octaves\": 1,\n            \"Anim_Green\": 0,\n            \"Reverse_anim_direction_Green\": 0,\n            \"Anim_Red\": 0,\n            \"Reverse_anim_direction_Red\": 0,\n            \"Ratio\": 1,\n            \"rotate\": 0,\n            \"Blur_noise\": 200,\n            \"Blur_in\": 110,\n        \},\n         \"Liquid_Distort/Liquid_Sticky (SlowAnim)\": \{\n            \"uv_scale\": 2000,\n            \"PositiveNoise_red\": 458,\n            \"PositiveNoise_green\": 110,\n            \"NegativeNoise_red\": 267,\n            \"NegativeNoise_Green\": 143,\n            \"Green_amound\": 0.5,\n            \"Red_amound\": 0.5,\n            \"Green_Noise_sharpness\": 1,\n            \"Red_Noise_sharpness\": 1,\n            \"Noise_lacunity\": 2,\n            \"Noise_Octaves\": 1,\n            \"Anim_Green\": 0.1,\n            \"Reverse_anim_direction_Green\": 0,\n            \"Anim_Red\": 0.1,\n            \"Reverse_anim_direction_Red\": 1,\n            \"Ratio\": 1,\n            \"rotate\": 0,\n            \"Blur_noise\": 20,\n            \"Blur_in\": 600,\n        \},\n         \"Cloud/Small_Cloud\": \{\n            \"uv_scale\": 100,\n            \"PositiveNoise_red\": 192,\n            \"PositiveNoise_green\": 70,\n            \"NegativeNoise_red\": 242,\n            \"NegativeNoise_Green\": 234,\n            \"Green_amound\": 1,\n            \"Red_amound\": 1,\n            \"Green_Noise_sharpness\": 1,\n            \"Red_Noise_sharpness\": 1,\n            \"Noise_lacunity\": 2,\n            \"Noise_Octaves\": 10,\n            \"Anim_Green\": 0,\n            \"Reverse_anim_direction_Green\": 0,\n            \"Anim_Red\": 0,\n            \"Reverse_anim_direction_Red\": 0,\n            \"Ratio\": 1,\n            \"rotate\": 0,\n            \"Blur_noise\": 0,\n            \"Blur_in\": 100,\n        \},\n        \"Cloud/Mid_Cloud_Sharp\": \{\n            \"uv_scale\": 500,\n            \"PositiveNoise_red\": 285,\n            \"PositiveNoise_green\": 356,\n            \"NegativeNoise_red\": 410,\n            \"NegativeNoise_Green\": 395,\n            \"Green_amound\": 1,\n            \"Red_amound\": 1,\n            \"Green_Noise_sharpness\": 1,\n            \"Red_Noise_sharpness\": 1,\n            \"Noise_lacunity\": 2,\n            \"Noise_Octaves\": 10,\n            \"Anim_Green\": 0,\n            \"Reverse_anim_direction_Green\": 0,\n            \"Anim_Red\": 0,\n            \"Reverse_anim_direction_Red\": 0,\n            \"Ratio\": 1,\n            \"rotate\": 0,\n            \"Blur_noise\": 10,\n            \"Blur_in\": 440,\n            \},\n        \"Cloud/Mid_Cloud_Sharp (slow_anim)\": \{\n            \"uv_scale\": 500,\n            \"PositiveNoise_red\": 285,\n            \"PositiveNoise_green\": 356,\n            \"NegativeNoise_red\": 410,\n            \"NegativeNoise_Green\": 395,\n            \"Green_amound\": 1,\n            \"Red_amound\": 1,\n            \"Green_Noise_sharpness\": 1,\n            \"Red_Noise_sharpness\": 1,\n            \"Noise_lacunity\": 2,\n            \"Noise_Octaves\": 10,\n            \"Anim_Green\": 0.05,\n            \"Reverse_anim_direction_Green\": 0,\n            \"Anim_Red\": 0.9,\n            \"Reverse_anim_direction_Red\": 1,\n            \"Ratio\": 1,\n            \"rotate\": 0,\n            \"Blur_noise\": 10,\n            \"Blur_in\": 440,\n            \n        \},\n        \"Cloud/Mid_Cloud_Soft\": \{\n            \"uv_scale\": 150,\n            \"PositiveNoise_red\": 332,\n            \"PositiveNoise_green\": 500,\n            \"NegativeNoise_red\": 244,\n            \"NegativeNoise_Green\": 164,\n            \"Green_amound\": 1,\n            \"Red_amound\": 1,\n            \"Green_Noise_sharpness\": 1,\n            \"Red_Noise_sharpness\": 1,\n            \"Noise_lacunity\": 2,\n            \"Noise_Octaves\": 10,\n            \"Anim_Green\": 0,\n            \"Reverse_anim_direction_Green\": 0,\n            \"Anim_Red\": 0,\n            \"Reverse_anim_direction_Red\": 0,\n            \"Ratio\": 1,\n            \"rotate\": 0,\n            \"Blur_noise\": 10,\n            \"Blur_in\": 600,\n        \},\n        \"Cloud/Large_Cloud (SlowAnim)\": \{\n            \"uv_scale\": 500,\n            \"PositiveNoise_red\": 438,\n            \"PositiveNoise_green\": 456,\n            \"NegativeNoise_red\": 10,\n            \"NegativeNoise_Green\": 600,\n            \"Green_amound\": 5,\n            \"Red_amound\": 0.9,\n            \"Green_Noise_sharpness\": 1,\n            \"Red_Noise_sharpness\": 1,\n            \"Noise_lacunity\": 2,\n            \"Noise_Octaves\": 4,\n            \"Anim_Green\": 0.03,\n            \"Reverse_anim_direction_Green\": 1,\n            \"Anim_Red\": 0.03,\n            \"Reverse_anim_direction_Red\": 0,\n            \"Ratio\": 0.9,\n            \"rotate\": 0,\n            \"Blur_noise\": 10,\n            \"Blur_in\": 1040,\n              \},\n        # Add more presets as needed\n        # \"another_preset\": \{ ... \},\n    \}\n\n    # Get the selected preset name\n    preset_name = nuke.thisNode()\['Cascading_dropdown_presets'].value()\n\n    # Set values based on the selected preset\n    if preset_name in presets:\n        for knob_name, knob_value in presets\[preset_name].items():\n            nuke.thisNode().knob(knob_name).setValue(knob_value)\n    else:\n        print(\"Preset not found.\")\n\nif nuke.thisKnob().name() == 'Cascading_dropdown_presets':\n    set_preset_values()\n"
+  xpos -383
+  ypos 738
+  addUserKnob {20 tab}
+  addUserKnob {68 Cascading_dropdown_presets l PRESETS M {"Edge Roughen/Small_Sharp" "Edge Roughen/Sharp_Medium" "Edge Roughen/Sharp_Medium2" "Edge Roughen/Soft_Large" "Edge Roughen/Sharp_Large" "Edge Roughen/Sharp_XLarge" "Edge Roughen/Exploded" "Edge Roughen/Exploded2" Liquid_Distort/Liquid_Sharp Liquid_Distort/Liquid_Sharp_Large "Liquid_Distort/Liquid_Sticky (SlowAnim)" Cloud/Small_Cloud Cloud/Mid_Cloud_Sharp "Cloud/Mid_Cloud_Sharp (slow_anim)" Cloud/Mid_Cloud_Soft "Cloud/Large_Cloud (SlowAnim)" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" ""}}
+  Cascading_dropdown_presets "Edge Roughen/Exploded"
+  addUserKnob {20 group_preset l PRESETS n 1}
+  group_preset 0
+  addUserKnob {20 group_Edge_Roughen l Edge_Roughen n 1}
+  addUserKnob {22 python_button_sharp_small_noise1_1 l "<span style=\"color:#FF8C00\">Sharp_Small" t #7FFF00 T "tn = nuke.thisNode()\nvalue_dic =  \{#noise\n#(Strength)\n\"uv_scale\" : 200 ,\n#Noise_size \n\"PositiveNoise_red\" : 3 , \n\"PositiveNoise_green\" : 3 , \n\"NegativeNoise_red\" : 3 , \n\"NegativeNoise_Green\" : 3 , \n#noise setting\n\"Green_amound\" : 1 ,\n\"Red_amound\" : 1 ,\n\"Green_Noise_sharpness\" : 1 ,\n\"Red_Noise_sharpness\" : 1 ,\n\"Noise_lacunity\" : 2 ,\n\"Noise_Octaves\" : 10 ,\n#anim\n\"Anim_Green\" : 0 ,\n\"Reverse_anim_direction_Green\" : 0 ,\n\"Anim_Red\" : 0 ,\n\"Reverse_anim_direction_Red\" : 0 ,\n#transform\n\"Ratio\" : 1 ,\n\"rotate\" : 0 ,\n#Blur\n\"Blur_noise\" : 0 ,\n\"Blur_in\" : 0 ,\n\}\nfor kn , kv in value_dic.items():\n    print(kn)\n    tn.knob(kn).setValue(kv) " +STARTLINE}
+  addUserKnob {22 python_button_sharp_medium l "<span style=\"color:#FF8C00\">Sharp_Medium" -STARTLINE T "tn = nuke.thisNode()\nvalue_dic =  \{#noise\n#(Strength)\n\"uv_scale\" : 150 ,\n#Noise_size \n\"PositiveNoise_red\" : 30 , \n\"PositiveNoise_green\" : 20 , \n\"NegativeNoise_red\" : 30 , \n\"NegativeNoise_Green\" : 10 , \n#noise setting\n\"Green_amound\" : 1 ,\n\"Red_amound\" : 1 ,\n\"Green_Noise_sharpness\" : 1 ,\n\"Red_Noise_sharpness\" : 1 ,\n\"Noise_lacunity\" : 2 ,\n\"Noise_Octaves\" : 10 ,\n#anim\n\"Anim_Green\" : 0 ,\n\"Reverse_anim_direction_Green\" : 0 ,\n\"Anim_Red\" : 0 ,\n\"Reverse_anim_direction_Red\" : 0 ,\n#transform\n\"Ratio\" : 1 ,\n\"rotate\" : 0 ,\n#Blur\n\"Blur_noise\" : 0 ,\n\"Blur_in\" : 10 ,\n\}\nfor kn , kv in value_dic.items():\n    print(kn)\n    tn.knob(kn).setValue(kv) "}
+  addUserKnob {22 python_button_sharp_Medium_2 l "<span style=\"color:#FF8C00\">Sharp_Medium2" -STARTLINE T "tn = nuke.thisNode()\nvalue_dic =  \{#noise\n#(Strength)\n\"uv_scale\" : 300 ,\n#Noise_size \n\"PositiveNoise_red\" : 270 , \n\"PositiveNoise_green\" : 0 , \n\"NegativeNoise_red\" : 426 , \n\"NegativeNoise_Green\" : 290 , \n#noise setting\n\"Green_amound\" : 1 ,\n\"Red_amound\" : 1 ,\n\"Green_Noise_sharpness\" : 1 ,\n\"Red_Noise_sharpness\" : 1 ,\n\"Noise_lacunity\" : 2 ,\n\"Noise_Octaves\" : 10 ,\n#anim\n\"Anim_Green\" : 0 ,\n\"Reverse_anim_direction_Green\" : 0 ,\n\"Anim_Red\" : 0 ,\n\"Reverse_anim_direction_Red\" : 0 ,\n#transform\n\"Ratio\" : 1 ,\n\"rotate\" : 0 ,\n#Blur\n\"Blur_noise\" : 0 ,\n\"Blur_in\" : 0 ,\n\}\nfor kn , kv in value_dic.items():\n    print(kn)\n    tn.knob(kn).setValue(kv) "}
+  addUserKnob {22 python_button_sharp_large_noise1 l "<span style=\"color:#FF8C00\">Soft_Large" t "can you add this to the library this preset is call Soft_Large and this the code in a python button : " T "tn = nuke.thisNode()\nvalue_dic =  \{#noise\n#(Strength)\n\"uv_scale\" : 170 ,\n#Noise_size \n\"PositiveNoise_red\" : 285 , \n\"PositiveNoise_green\" : 365 , \n\"NegativeNoise_red\" : 410 , \n\"NegativeNoise_Green\" : 395 , \n#noise setting\n\"Green_amound\" : 1 ,\n\"Red_amound\" : 1 ,\n\"Green_Noise_sharpness\" : 1 ,\n\"Red_Noise_sharpness\" : 1 ,\n\"Noise_lacunity\" : 2 ,\n\"Noise_Octaves\" : 10 ,\n#anim\n\"Anim_Green\" : 0 ,\n\"Reverse_anim_direction_Green\" : 0 ,\n\"Anim_Red\" : 0 ,\n\"Reverse_anim_direction_Red\" : 0 ,\n#transform\n\"Ratio\" : 1 ,\n\"rotate\" : 0 ,\n#Blur\n\"Blur_noise\" : 100 ,\n\"Blur_in\" : 0 ,\n\}\nfor kn , kv in value_dic.items():\n    print(kn)\n    tn.knob(kn).setValue(kv) " +STARTLINE}
+  addUserKnob {22 python_button_Sharp_Large l "<span style=\"color:#FF8C00\">Sharp_Large" -STARTLINE T "tn = nuke.thisNode()\nvalue_dic =  \{#noise\n#(Strength)\n\"uv_scale\" : 600 ,\n#Noise_size \n\"PositiveNoise_red\" : 270 , \n\"PositiveNoise_green\" : 130 , \n\"NegativeNoise_red\" : 354 , \n\"NegativeNoise_Green\" : 407 , \n#noise setting\n\"Green_amound\" : 1 ,\n\"Red_amound\" : 1 ,\n\"Green_Noise_sharpness\" : 1 ,\n\"Red_Noise_sharpness\" : 1 ,\n\"Noise_lacunity\" : 2 ,\n\"Noise_Octaves\" : 5 ,\n#anim\n\"Anim_Green\" : 0 ,\n\"Reverse_anim_direction_Green\" : 0 ,\n\"Anim_Red\" : 0 ,\n\"Reverse_anim_direction_Red\" : 0 ,\n#transform\n\"Ratio\" : 1 ,\n\"rotate\" : 0 ,\n#Blur\n\"Blur_noise\" : 10 ,\n\"Blur_in\" : 50 ,\n\}\nfor kn , kv in value_dic.items():\n    print(kn)\n    tn.knob(kn).setValue(kv) "}
+  addUserKnob {22 python_button_sharp_Xlarge l "<span style=\"color:#FF8C00\">Sharp_Xlarge" -STARTLINE T "tn = nuke.thisNode()\nvalue_dic =  \{#noise\n#(Strength)\n\"uv_scale\" : 800 ,\n#Noise_size \n\"PositiveNoise_red\" : 449 , \n\"PositiveNoise_green\" : 456 , \n\"NegativeNoise_red\" : 129 , \n\"NegativeNoise_Green\" : 0 , \n#noise setting\n\"Green_amound\" : 1 ,\n\"Red_amound\" : 1 ,\n\"Green_Noise_sharpness\" : 1 ,\n\"Red_Noise_sharpness\" : 1 ,\n\"Noise_lacunity\" : 2 ,\n\"Noise_Octaves\" : 10 ,\n#anim\n\"Anim_Green\" : 0 ,\n\"Reverse_anim_direction_Green\" : 0 ,\n\"Anim_Red\" : 0 ,\n\"Reverse_anim_direction_Red\" : 0 ,\n#transform\n\"Ratio\" : 1 ,\n\"rotate\" : 0 ,\n#Blur\n\"Blur_noise\" : 0 ,\n\"Blur_in\" : 0 ,\n\}\nfor kn , kv in value_dic.items():\n    print(kn)\n    tn.knob(kn).setValue(kv) "}
+  addUserKnob {22 python_button_sharp_exploded_1 l "<span style=\"color:#FF8C00\">Exploded" T "tn = nuke.thisNode()\nvalue_dic =  \{#noise\n#(Strength)\n\"uv_scale\" : 3000 ,\n#Noise_size \n\"PositiveNoise_red\" : 270 , \n\"PositiveNoise_green\" : 130 , \n\"NegativeNoise_red\" : 354 , \n\"NegativeNoise_Green\" : 290 , \n#noise setting\n\"Green_amound\" : 1 ,\n\"Red_amound\" : 1 ,\n\"Green_Noise_sharpness\" : 1 ,\n\"Red_Noise_sharpness\" : 1 ,\n\"Noise_lacunity\" : 2 ,\n\"Noise_Octaves\" : 10 ,\n#anim\n\"Anim_Green\" : 0 ,\n\"Reverse_anim_direction_Green\" : 0 ,\n\"Anim_Red\" : 0 ,\n\"Reverse_anim_direction_Red\" : 0 ,\n#transform\n\"Ratio\" : 1 ,\n\"rotate\" : 0 ,\n#Blur\n\"Blur_noise\" : 0 ,\n\"Blur_in\" : 0 ,\n\}\nfor kn , kv in value_dic.items():\n    print(kn)\n    tn.knob(kn).setValue(kv) " +STARTLINE}
+  addUserKnob {22 python_button_sharp_exploded_2 l "<span style=\"color:#FF8C00\">Exploded_2" -STARTLINE T "tn = nuke.thisNode()\nvalue_dic =  \{#noise\n#(Strength)\n\"uv_scale\" : 2000 ,\n#Noise_size \n\"PositiveNoise_red\" : 396 , \n\"PositiveNoise_green\" : 471 , \n\"NegativeNoise_red\" : 85 , \n\"NegativeNoise_Green\" : 407 , \n#noise setting\n\"Green_amound\" : 1 ,\n\"Red_amound\" : 1 ,\n\"Green_Noise_sharpness\" : 1 ,\n\"Red_Noise_sharpness\" : 1 ,\n\"Noise_lacunity\" : 3 ,\n\"Noise_Octaves\" : 10 ,\n#anim\n\"Anim_Green\" : 0 ,\n\"Reverse_anim_direction_Green\" : 0 ,\n\"Anim_Red\" : 0 ,\n\"Reverse_anim_direction_Red\" : 0 ,\n#transform\n\"Ratio\" : 1 ,\n\"rotate\" : 0 ,\n#Blur\n\"Blur_noise\" : 10 ,\n\"Blur_in\" : 200 ,\n\}\nfor kn , kv in value_dic.items():\n    print(kn)\n    tn.knob(kn).setValue(kv) "}
+  addUserKnob {20 group l "Liquid Distort" n 1}
+  addUserKnob {20 endGroup_3 l endGroup n -1}
+  addUserKnob {22 python_button_liquid l "<span style=\"color:#00FFFF\">Liquid_sharp" t "<span style=\"color:#00FFFF\">Liquid" T "tn = nuke.thisNode()\nvalue_dic =  \{#noise\n#(Strength)\n\"uv_scale\" : 1600 ,\n#Noise_size \n\"PositiveNoise_red\" : 128 , \n\"PositiveNoise_green\" : 214 , \n\"NegativeNoise_red\" : 72 , \n\"NegativeNoise_Green\" : 34 , \n#noise setting\n\"Green_amound\" : 1 ,\n\"Red_amound\" : 1 ,\n\"Green_Noise_sharpness\" : 1 ,\n\"Red_Noise_sharpness\" : 1 ,\n\"Noise_lacunity\" : 2 ,\n\"Noise_Octaves\" : 10 ,\n#anim\n\"Anim_Green\" : 0 ,\n\"Reverse_anim_direction_Green\" : 0 ,\n\"Anim_Red\" : 0 ,\n\"Reverse_anim_direction_Red\" : 0 ,\n#transform\n\"Ratio\" : 1 ,\n\"rotate\" : 0 ,\n#Blur\n\"Blur_noise\" : 84 ,\n\"Blur_in\" : 40 ,\n\}\nfor kn , kv in value_dic.items():\n    print(kn)\n    tn.knob(kn).setValue(kv) " +STARTLINE}
+  addUserKnob {22 python_button_Liquid_large l "<span style=\"color:#00FFFF\">Liquid_large" t "<span style=\"color:#00FFFF\">Liquid_large" -STARTLINE T "tn = nuke.thisNode()\nvalue_dic =  \{#noise\n#(Strength)\n\"uv_scale\" : 1300 ,\n#Noise_size \n\"PositiveNoise_red\" : 465 , \n\"PositiveNoise_green\" : 451 , \n\"NegativeNoise_red\" : 371 , \n\"NegativeNoise_Green\" : 316 , \n#noise setting\n\"Green_amound\" : 1 ,\n\"Red_amound\" : 1 ,\n\"Green_Noise_sharpness\" : 1 ,\n\"Red_Noise_sharpness\" : 1 ,\n\"Noise_lacunity\" : 2 ,\n\"Noise_Octaves\" : 1 ,\n#anim\n\"Anim_Green\" : 0 ,\n\"Reverse_anim_direction_Green\" : 0 ,\n\"Anim_Red\" : 0 ,\n\"Reverse_anim_direction_Red\" : 0 ,\n#transform\n\"Ratio\" : 1 ,\n\"rotate\" : 0 ,\n#Blur\n\"Blur_noise\" : 200 ,\n\"Blur_in\" : 110 ,\n\}\nfor kn , kv in value_dic.items():\n    print(kn)\n    tn.knob(kn).setValue(kv) "}
+  addUserKnob {22 python_button l "<span style=\"color:#00FFFF\">Liquid_Sticky  <span style=\"color:#FFFF00\"> (SlowAnim)" -STARTLINE T "tn = nuke.thisNode()\nvalue_dic =  \{#noise\n#(Strength)\n\"uv_scale\" : 2000 ,\n#Noise_size \n\"PositiveNoise_red\" : 458 , \n\"PositiveNoise_green\" : 110 , \n\"NegativeNoise_red\" : 267 , \n\"NegativeNoise_Green\" : 143 , \n#noise setting\n\"Green_amound\" : 0.5 ,\n\"Red_amound\" : 0.5 ,\n\"Green_Noise_sharpness\" : 1 ,\n\"Red_Noise_sharpness\" : 1 ,\n\"Noise_lacunity\" : 2 ,\n\"Noise_Octaves\" : 1 ,\n#anim\n\"Anim_Green\" : 0.1 ,\n\"Reverse_anim_direction_Green\" : 0 ,\n\"Anim_Red\" : 0.1 ,\n\"Reverse_anim_direction_Red\" : 1 ,\n#transform\n\"Ratio\" : 1 ,\n\"rotate\" : 0 ,\n#Blur\n\"Blur_noise\" : 20 ,\n\"Blur_in\" : 600 ,\n\}\nfor kn , kv in value_dic.items():\n    print(kn)\n    tn.knob(kn).setValue(kv) "}
+  addUserKnob {20 endGroup_2 l endGroup n -1}
+  addUserKnob {20 group_cloud l "Cloud Distort" n 1}
+  addUserKnob {22 python_button_Small_Cloud l "<span style=\"color:#ADD8E6\">Small_Cloud" T "tn = nuke.thisNode()\nvalue_dic =  \{#noise\n#(Strength)\n\"uv_scale\" : 100 ,\n#Noise_size \n\"PositiveNoise_red\" : 192 , \n\"PositiveNoise_green\" : 70 , \n\"NegativeNoise_red\" : 242 , \n\"NegativeNoise_Green\" : 234 , \n#noise setting\n\"Green_amound\" : 1 ,\n\"Red_amound\" : 1 ,\n\"Green_Noise_sharpness\" : 1 ,\n\"Red_Noise_sharpness\" : 1 ,\n\"Noise_lacunity\" : 2 ,\n\"Noise_Octaves\" : 10 ,\n#anim\n\"Anim_Green\" : 0 ,\n\"Reverse_anim_direction_Green\" : 0 ,\n\"Anim_Red\" : 0 ,\n\"Reverse_anim_direction_Red\" : 0 ,\n#transform\n\"Ratio\" : 1 ,\n\"rotate\" : 0 ,\n#Blur\n\"Blur_noise\" : 0 ,\n\"Blur_in\" : 100 ,\n\}\nfor kn , kv in value_dic.items():\n    print(kn)\n    tn.knob(kn).setValue(kv) " +STARTLINE}
+  addUserKnob {22 python_button_Mid_Cloud_sharp l "<span style=\"color:#ADD8E6\">Mid_Cloud_sharp" -STARTLINE T "tn = nuke.thisNode()\nvalue_dic =  \{#noise\n#(Strength)\n\"uv_scale\" : 500 ,\n#Noise_size \n\"PositiveNoise_red\" : 285 , \n\"PositiveNoise_green\" : 356 , \n\"NegativeNoise_red\" : 410 , \n\"NegativeNoise_Green\" : 395 , \n#noise setting\n\"Green_amound\" : 1 ,\n\"Red_amound\" : 1 ,\n\"Green_Noise_sharpness\" : 1 ,\n\"Red_Noise_sharpness\" : 1 ,\n\"Noise_lacunity\" : 2 ,\n\"Noise_Octaves\" : 10 ,\n#anim\n\"Anim_Green\" : 0 ,\n\"Reverse_anim_direction_Green\" : 0 ,\n\"Anim_Red\" : 0 ,\n\"Reverse_anim_direction_Red\" : 0 ,\n#transform\n\"Ratio\" : 1 ,\n\"rotate\" : 0 ,\n#Blur\n\"Blur_noise\" : 10 ,\n\"Blur_in\" : 440 ,\n\}\nfor kn , kv in value_dic.items():\n    print(kn)\n    tn.knob(kn).setValue(kv) "}
+  addUserKnob {22 python_button_Mid_Cloud_soft l "<span style=\"color:#ADD8E6\">Mid_Cloud_soft" -STARTLINE T "tn = nuke.thisNode()\nvalue_dic =  \{#noise\n#(Strength)\n\"uv_scale\" : 150 ,\n#Noise_size \n\"PositiveNoise_red\" : 332 , \n\"PositiveNoise_green\" : 500 , \n\"NegativeNoise_red\" : 244 , \n\"NegativeNoise_Green\" : 164 , \n#noise setting\n\"Green_amound\" : 1 ,\n\"Red_amound\" : 1 ,\n\"Green_Noise_sharpness\" : 1 ,\n\"Red_Noise_sharpness\" : 1 ,\n\"Noise_lacunity\" : 2 ,\n\"Noise_Octaves\" : 10 ,\n#anim\n\"Anim_Green\" : 0 ,\n\"Reverse_anim_direction_Green\" : 0 ,\n\"Anim_Red\" : 0 ,\n\"Reverse_anim_direction_Red\" : 0 ,\n#transform\n\"Ratio\" : 1 ,\n\"rotate\" : 0 ,\n#Blur\n\"Blur_noise\" : 10 ,\n\"Blur_in\" : 600 ,\n\}\nfor kn , kv in value_dic.items():\n    print(kn)\n    tn.knob(kn).setValue(kv) "}
+  addUserKnob {22 Large_Cloud_SlowAnim l "<span style=\"color:#ADD8E6\">Large_Cloud <span style=\"color:#FFFF00\"> (SlowAnim)" t #ADD8E6 -STARTLINE T "tn = nuke.thisNode()\nvalue_dic =  \{#noise\n#(Strength)\n\"uv_scale\" : 500 ,\n#Noise_size \n\"PositiveNoise_red\" : 438 , \n\"PositiveNoise_green\" : 456 , \n\"NegativeNoise_red\" : 10 , \n\"NegativeNoise_Green\" : 600 , \n#noise setting\n\"Green_amound\" : 5 ,\n\"Red_amound\" : 0.9 ,\n\"Green_Noise_sharpness\" : 1 ,\n\"Red_Noise_sharpness\" : 1 ,\n\"Noise_lacunity\" : 2 ,\n\"Noise_Octaves\" : 4 ,\n#anim\n\"Anim_Green\" : 0.03 ,\n\"Reverse_anim_direction_Green\" : 1 ,\n\"Anim_Red\" : 0.03 ,\n\"Reverse_anim_direction_Red\" : 0 ,\n#transform\n\"Ratio\" : 0.9 ,\n\"rotate\" : 0 ,\n#Blur\n\"Blur_noise\" : 10 ,\n\"Blur_in\" : 1040 ,\n\}\nfor kn , kv in value_dic.items():\n    print(kn)\n    tn.knob(kn).setValue(kv) "}
+  addUserKnob {20 endGroup_1 l endGroup n -1}
+  addUserKnob {20 endGroup n -1}
+  addUserKnob {26 text l " " T ""}
+  addUserKnob {26 text_8 l noise T " "}
+  addUserKnob {7 Multiply l "Multiply_resolution "}
+  Multiply {{parent.Crop13.box.r/8192 x1197 0.09}}
+  addUserKnob {14 uv_scale l Strength R 0 100}
+  uv_scale 3000
+  addUserKnob {26 text_1 l " " T " "}
+  addUserKnob {7 PositiveNoise_red l "<span style=\"color:#FF0000\">Positive Noise Red" R 0 500}
+  PositiveNoise_red 198
+  addUserKnob {7 PositiveNoise_green l "<span style=\"color:#32CD32\">Positive Noise Green" R 0 500}
+  addUserKnob {7 NegativeNoise_red l "<span style=\"color:#FF0000\">Negative Noise Red" R 0 500}
+  NegativeNoise_red 152
+  addUserKnob {7 NegativeNoise_Green l "<span style=\"color:#32CD32\">Negative Noise Green" R 0 500}
+  addUserKnob {26 text_2 l " " T " "}
+  addUserKnob {7 Green_amound l "Noise Amound <span style=\"color:#32CD32\">Green " R 0 2}
+  Green_amound 1
+  addUserKnob {7 Red_amound l " Noise Amound <span style=\"color:#FF0000\">Red" R 0 2}
+  Red_amound 1
+  addUserKnob {7 Green_Noise_sharpness l "Noise Sharpness <span style=\"color:#32CD32\">Green " R 0 2}
+  Green_Noise_sharpness 1
+  addUserKnob {7 Red_Noise_sharpness l " Noise Sharpness <span style=\"color:#FF0000\">Red" R 0 2}
+  Red_Noise_sharpness 1
+  addUserKnob {3 Noise_lacunity}
+  Noise_lacunity 2
+  addUserKnob {3 Noise_Octaves}
+  Noise_Octaves 10
+  addUserKnob {26 text_6 l " "}
+  addUserKnob {26 text_7 l "anim noise" T " "}
+  addUserKnob {22 NO_Animation -STARTLINE T "nuke.thisNode().knob(\"Anim_Green\").setValue(0)\nnuke.thisNode().knob(\"Anim_Red\").setValue(0)"}
+  addUserKnob {22 Slow_anim -STARTLINE T "nuke.thisNode().knob(\"Anim_Green\").setValue(0.1)\nnuke.thisNode().knob(\"Anim_Red\").setValue(0.1)"}
+  addUserKnob {22 Mediun_anim -STARTLINE T "nuke.thisNode().knob(\"Anim_Green\").setValue(0.4)\nnuke.thisNode().knob(\"Anim_Red\").setValue(0.4)"}
+  addUserKnob {22 Fast_anim -STARTLINE T "nuke.thisNode().knob(\"Anim_Green\").setValue(1)\nnuke.thisNode().knob(\"Anim_Red\").setValue(1)"}
+  addUserKnob {7 Anim_Green l "Anim_<span style=\"color:#32CD32\">Green" R 0 2}
+  Anim_Green 0.1
+  addUserKnob {7 Z_Green l "Z_<span style=\"color:#32CD32\">Green"}
+  Z_Green {{1==Reverse_anim_direction_Green?-frame*(Anim_Green*0.01):frame*(Anim_Green*0.01)}}
+  addUserKnob {6 Reverse_anim_direction_Green l "Reverse_anim_direction <span style=\"color:#32CD32\">Green" +STARTLINE}
+  addUserKnob {7 Anim_Red l "Anim_<span style=\"color:#FF0000\">Red" R 0 2}
+  Anim_Red 0.1
+  addUserKnob {7 Z_Red l "Z_<span style=\"color:#FF0000\">Red"}
+  Z_Red {{1==Reverse_anim_direction_Red?-frame*(Anim_Red*0.01):frame*(Anim_Red*0.01)}}
+  addUserKnob {6 Reverse_anim_direction_Red l "Reverse_anim_direction <span style=\"color:#FF0000\">Red" +STARTLINE}
+  addUserKnob {26 text_5 l " "}
+  addUserKnob {26 text_9 l matchmove t " " T " "}
+  addUserKnob {12 tracker l 2D_TRANSFORM}
+  addUserKnob {7 Ratio}
+  Ratio 1
+  addUserKnob {7 rotate}
+  addUserKnob {26 text_10 l " "}
+  addUserKnob {26 text_11 l Blur T " "}
+  addUserKnob {7 Blur_noise R 0 100}
+  addUserKnob {7 Blur_in R 0 100}
+  addUserKnob {26 text_3 l " "}
+  addUserKnob {26 text_4 l " "}
+  addUserKnob {4 View l Output M {Result Noise "Noise & result" "" ""}}
+ }
+push $N4eba9ad0
+ Viewer {
+  frame_range 35-75
+  frame_range_lock true
+  gain 64
+  gamma 4
+  colour_sample_bbox {0.36328125 -0.162109375 0.3642578125 -0.1611328125}
+  samplepoints {{0.09765625 0.109375}
+    }
+  viewerProcess "sRGB (default)"
+  monitorOutNDISenderName "NukeX - untitled - Viewer1"
+  name Viewer1
+  xpos -52
+  ypos 1155
+ }
+ Group {
+  inputs 0
+  name Roughen_N
+  tile_color 0xb6ffff
+  label "Former\nV1.1"
+  xpos 914
+  ypos 469
+  addUserKnob {20 Roughen_N}
+  addUserKnob {26 text_7 l info: T "can be use on alpha as a edge roughen, \ncloud or liquid effect, Or on rbg as a \naqua, pastel or heat distort effect."}
+  addUserKnob {20 group l PRESET n 1}
+  addUserKnob {41 python_button_sharp_small_noise1_1 l sharp_small_1 T NoOp2.python_button_sharp_small_noise1_1}
+  addUserKnob {41 python_button_sharp_small_noise1 l sharp_medium_1 T NoOp2.python_button_sharp_small_noise1}
+  addUserKnob {41 python_button_sharp_Medium_2 l sharp_Medium_2 -STARTLINE T NoOp2.python_button_sharp_Medium_2}
+  addUserKnob {41 python_button_sharp_large_noise1 l sharp_large_1 T NoOp2.python_button_sharp_large_noise1}
+  addUserKnob {41 python_button_sharp_exploded_1 l sharp_exploded_1 -STARTLINE T NoOp2.python_button_sharp_exploded_1}
+  addUserKnob {41 python_button_liquid_1 l liquid_1 T NoOp2.python_button_liquid_1}
+  addUserKnob {41 python_button_Small_Cloud l Small_Cloud T NoOp2.python_button_Small_Cloud}
+  addUserKnob {41 python_button_Mid_Cloud l Mid_Cloud -STARTLINE T NoOp2.python_button_Mid_Cloud}
+  addUserKnob {41 python_button_Large_Cloud l Large_Cloud -STARTLINE T NoOp2.python_button_Large_Cloud}
+  addUserKnob {20 endGroup n -1}
+  addUserKnob {26 text_5 l " " T " "}
+  addUserKnob {41 channels T IDistort2.channels}
+  addUserKnob {26 text_4 l " " T " "}
+  addUserKnob {41 uv_scale l Strength T NoOp2.uv_scale}
+  addUserKnob {26 text l " " T " "}
+  addUserKnob {41 PositiveNoise_red T NoOp2.PositiveNoise_red}
+  addUserKnob {41 PositiveNoise_green T NoOp2.PositiveNoise_green}
+  addUserKnob {41 NegativeNoise_red T NoOp2.NegativeNoise_red}
+  addUserKnob {41 NegativeNoise_Green T NoOp2.NegativeNoise_Green}
+  addUserKnob {26 text_2 l " " T " "}
+  addUserKnob {41 Blur_noise T NoOp2.Blur_noise}
+  addUserKnob {41 Blur_in l "Blur_in (cloud)" T NoOp2.Blur_in}
+  addUserKnob {26 text_3 l " " T " "}
+  addUserKnob {26 text_6 l " " T "nick,sb1@gmail.com V1.1 (2022)"}
+  addUserKnob {20 Transform_tab l "TRANSFORM / 2D TRACK"}
+  addUserKnob {20 group_1 l "TRANSFORM / 2D TRACK" n 1}
+  addUserKnob {41 Ratio T NoOp2.Ratio}
+  addUserKnob {41 rotate T NoOp2.rotate}
+  addUserKnob {41 tracker l 2D_TRANSFORM T NoOp2.tracker}
+  addUserKnob {26 text_1 l " " -STARTLINE T "(PASTED TRACKER INFO)"}
+  addUserKnob {20 endGroup_1 l endGroup n -1}
+ }
+  Input {
+   inputs 0
+   name B
+   xpos 509
+   ypos 195
+   addUserKnob {20 User}
+  }
+  Dot {
+   name Dot371
+   xpos 543
+   ypos 453
+  }
+set N4e912bd0 [stack 0]
+  Dot {
+   name Dot372
+   xpos 231
+   ypos 453
+  }
+  Crop {
+   box {0 0 {width} {height}}
+   name Crop13
+   label "\[value knob.box.r] x \[value knob.box.t]\nInput w.h"
+   note_font "DejaVu Sans"
+   xpos 197
+   ypos 482
+   addUserKnob {20 vgas l Vgas +INVISIBLE}
+   addUserKnob {1 nativeUID +DISABLED}
+   nativeUID 44c17e02-a17a-11e8-aa1e-3085a9951cec
+  }
+  Shuffle2 {
+   fromInput1 {{0} B}
+   fromInput2 {{0} B}
+   mappings "4 black -1 -1 rgba.red 0 0 black -1 -1 rgba.green 0 1 black -1 -1 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+   name Shuffle40
+   label "in : \[knob in]"
+   xpos 197
+   ypos 713
+  }
+set N4e927640 [stack 0]
+  Noise {
+   output {rgba.red -rgba.green -rgba.blue none}
+   size {{(parent.NoOp2.NegativeNoise_red)*parent.NoOp2.Multiply} {(parent.NoOp2.NegativeNoise_red)*(parent.NoOp2.Ratio)*parent.NoOp2.Multiply}}
+   translate {{parent.NoOp2.tracker} {parent.NoOp2.tracker}}
+   rotate {{parent.NoOp2.rotate}}
+   scale 0
+   center {2224 1112}
+   color -1
+   name NegativeNoise_red
+   xpos 117
+   ypos 812
+  }
+  Noise {
+   output {-rgba.red rgba.green -rgba.blue rgba.alpha}
+   size {{(parent.NoOp2.NegativeNoise_Green)*parent.NoOp2.Multiply} {((parent.NoOp2.NegativeNoise_Green)*(parent.NoOp2.Ratio))*parent.NoOp2.Multiply}}
+   zoffset 20
+   translate {{parent.NoOp2.tracker*parent.NoOp2.Multiply} {parent.NoOp2.tracker*parent.NoOp2.Multiply}}
+   rotate {{parent.NoOp2.rotate}}
+   center {2224 1112}
+   color -1
+   name NegativeNoise_Green
+   xpos 117
+   ypos 895
+  }
+  Dot {
+   name Dot370
+   xpos 151
+   ypos 1022
+  }
+push $N4e927640
+  Noise {
+   output {rgba.red -rgba.green -rgba.blue none}
+   opacity 10
+   size {{(parent.NoOp2.PositiveNoise_red)*parent.NoOp2.Multiply} {((parent.NoOp2.PositiveNoise_red)*(parent.NoOp2.Ratio))*parent.NoOp2.Multiply}}
+   translate {{parent.NoOp2.tracker} {parent.NoOp2.tracker}}
+   rotate {{parent.NoOp2.rotate}}
+   center {2224 1112}
+   name PositiveNoise_red
+   xpos 291
+   ypos 806
+  }
+  Noise {
+   output {-rgba.red rgba.green -rgba.blue rgba.alpha}
+   size {{(parent.NoOp2.PositiveNoise_green)*parent.NoOp2.Multiply} {((parent.NoOp2.PositiveNoise_green)*(parent.NoOp2.Ratio))*parent.NoOp2.Multiply}}
+   translate {{parent.NoOp2.tracker} {parent.NoOp2.tracker}}
+   rotate {{parent.NoOp2.rotate}}
+   center {2224 1112}
+   name PositiveNoise_green
+   xpos 291
+   ypos 897
+  }
+  Merge2 {
+   inputs 2
+   operation plus
+   name Merge89
+   xpos 286
+   ypos 1018
+  }
+  Blur {
+   size {{parent.NoOp2.Blur_noise*parent.NoOp2.Multiply}}
+   name Blur33
+   label "Size : \[knob size]"
+   xpos 279
+   ypos 1139
+  }
+  Dot {
+   name Dot369
+   xpos 320
+   ypos 1206
+  }
+push $N4e912bd0
+  Blur {
+   size {{parent.NoOp2.Blur_in*parent.NoOp2.Multiply}}
+   name Blur63
+   label "Size : \[knob size]"
+   xpos 509
+   ypos 1080
+  }
+  ShuffleCopy {
+   inputs 2
+   alpha alpha2
+   black red
+   white green
+   red2 blue
+   green2 alpha
+   out2 motion
+   name ShuffleCopy4
+   xpos 509
+   ypos 1202
+  }
+  IDistort {
+   uv motion
+   uv_scale {{parent.NoOp2.uv_scale*parent.NoOp2.Multiply} {parent.NoOp2.uv_scale*parent.NoOp2.Multiply}}
+   name IDistort2
+   xpos 509
+   ypos 1300
+  }
+  Output {
+   name Output1
+   xpos 509
+   ypos 1399
+  }
+  Shuffle2 {
+   inputs 0
+   fromInput1 {{0} B}
+   fromInput2 {{0} A}
+   in2 alpha
+   mappings "4 rgba.red 0 0 rgba.red 0 0 rgba.red 0 0 rgba.green 0 1 rgba.red 0 0 rgba.blue 0 2 rgba.red 0 0 rgba.alpha 0 3"
+   name Shuffle_alpha1
+   tile_color 0xffffffff
+   xpos 92
+   ypos 1232
+  }
+  NoOp {
+   inputs 0
+   name NoOp2
+   xpos -227
+   ypos 881
+   addUserKnob {20 tab}
+   addUserKnob {20 group_preset l PRESET n 1}
+   addUserKnob {20 group_small_sharp l sharp n 1}
+   addUserKnob {22 python_button_sharp_small_noise1_1 l sharp_small_1 T "nuke.thisNode().knob(\"PositiveNoise_red\").setValue(3)\nnuke.thisNode().knob(\"PositiveNoise_green\").setValue(3)\nnuke.thisNode().knob(\"NegativeNoise_red\").setValue(3)\nnuke.thisNode().knob(\"NegativeNoise_Green\").setValue(3)\nnuke.thisNode().knob(\"Ratio\").setValue(1)\nnuke.thisNode().knob(\"rotate\").setValue(0)\nnuke.thisNode().knob(\"Blur_noise\").setValue(0)\nnuke.thisNode().knob(\"Blur_in\").setValue(0)\nnuke.thisNode().knob(\"uv_scale\").setValue(200)\n" +STARTLINE}
+   addUserKnob {22 python_button_sharp_small_noise1 l sharp_medium_1 T "nuke.thisNode().knob(\"PositiveNoise_red\").setValue(30)\nnuke.thisNode().knob(\"PositiveNoise_green\").setValue(20)\nnuke.thisNode().knob(\"NegativeNoise_red\").setValue(30)\nnuke.thisNode().knob(\"NegativeNoise_Green\").setValue(10)\nnuke.thisNode().knob(\"Ratio\").setValue(1)\nnuke.thisNode().knob(\"rotate\").setValue(0)\nnuke.thisNode().knob(\"Blur_noise\").setValue(0)\nnuke.thisNode().knob(\"Blur_in\").setValue(10)\nnuke.thisNode().knob(\"uv_scale\").setValue(150)\n" +STARTLINE}
+   addUserKnob {22 python_button_sharp_Medium_2 l sharp_Medium_2 -STARTLINE T "nuke.thisNode().knob(\"PositiveNoise_red\").setValue(270)\nnuke.thisNode().knob(\"PositiveNoise_green\").setValue(0)\nnuke.thisNode().knob(\"NegativeNoise_red\").setValue(426)\nnuke.thisNode().knob(\"NegativeNoise_Green\").setValue(290)\nnuke.thisNode().knob(\"Ratio\").setValue(1)\nnuke.thisNode().knob(\"rotate\").setValue(0)\nnuke.thisNode().knob(\"Blur_noise\").setValue(0)\nnuke.thisNode().knob(\"Blur_in\").setValue(0)\nnuke.thisNode().knob(\"uv_scale\").setValue(300)\n"}
+   addUserKnob {22 python_button_sharp_large_noise1 l sharp_large_1 T "nuke.thisNode().knob(\"PositiveNoise_red\").setValue(285)\nnuke.thisNode().knob(\"PositiveNoise_green\").setValue(365)\nnuke.thisNode().knob(\"NegativeNoise_red\").setValue(410)\nnuke.thisNode().knob(\"NegativeNoise_Green\").setValue(395)\nnuke.thisNode().knob(\"Ratio\").setValue(1)\nnuke.thisNode().knob(\"rotate\").setValue(0)\nnuke.thisNode().knob(\"Blur_noise\").setValue(84)\nnuke.thisNode().knob(\"Blur_in\").setValue(0)\nnuke.thisNode().knob(\"uv_scale\").setValue(150)\n" +STARTLINE}
+   addUserKnob {22 python_button_sharp_exploded_1 l sharp_exploded_1 -STARTLINE T "nuke.thisNode().knob(\"PositiveNoise_red\").setValue(270)\nnuke.thisNode().knob(\"PositiveNoise_green\").setValue(130)\nnuke.thisNode().knob(\"NegativeNoise_red\").setValue(354)\nnuke.thisNode().knob(\"NegativeNoise_Green\").setValue(290)\nnuke.thisNode().knob(\"Ratio\").setValue(1)\nnuke.thisNode().knob(\"rotate\").setValue(0)\nnuke.thisNode().knob(\"Blur_noise\").setValue(0)\nnuke.thisNode().knob(\"Blur_in\").setValue(0)\nnuke.thisNode().knob(\"uv_scale\").setValue(3000)\n"}
+   addUserKnob {20 group l "Liquid noise" n 1}
+   addUserKnob {20 endGroup_3 l endGroup n -1}
+   addUserKnob {22 python_button_liquid_1 l liquid_1 T "nuke.thisNode().knob(\"PositiveNoise_red\").setValue(128)\nnuke.thisNode().knob(\"PositiveNoise_green\").setValue(214)\nnuke.thisNode().knob(\"NegativeNoise_red\").setValue(72)\nnuke.thisNode().knob(\"NegativeNoise_Green\").setValue(34)\nnuke.thisNode().knob(\"Ratio\").setValue(1)\nnuke.thisNode().knob(\"rotate\").setValue(0)\nnuke.thisNode().knob(\"Blur_noise\").setValue(84)\nnuke.thisNode().knob(\"Blur_in\").setValue(40)\nnuke.thisNode().knob(\"uv_scale\").setValue(1600)\n" +STARTLINE}
+   addUserKnob {20 endGroup_2 l endGroup n -1}
+   addUserKnob {20 group_cloud l Cloud n 1}
+   addUserKnob {22 python_button_Small_Cloud l Small_Cloud T "nuke.thisNode().knob(\"PositiveNoise_red\").setValue(192)\nnuke.thisNode().knob(\"PositiveNoise_green\").setValue(70)\nnuke.thisNode().knob(\"NegativeNoise_red\").setValue(242)\nnuke.thisNode().knob(\"NegativeNoise_Green\").setValue(234)\nnuke.thisNode().knob(\"Ratio\").setValue(0.9)\nnuke.thisNode().knob(\"rotate\").setValue(0)\nnuke.thisNode().knob(\"Blur_noise\").setValue(0)\nnuke.thisNode().knob(\"Blur_in\").setValue(100)\nnuke.thisNode().knob(\"uv_scale\").setValue(100)\n" +STARTLINE}
+   addUserKnob {22 python_button_Mid_Cloud l Mid_Cloud -STARTLINE T "nuke.thisNode().knob(\"PositiveNoise_red\").setValue(285)\nnuke.thisNode().knob(\"PositiveNoise_green\").setValue(365)\nnuke.thisNode().knob(\"NegativeNoise_red\").setValue(410)\nnuke.thisNode().knob(\"NegativeNoise_Green\").setValue(395)\nnuke.thisNode().knob(\"Ratio\").setValue(1)\nnuke.thisNode().knob(\"rotate\").setValue(0)\nnuke.thisNode().knob(\"Blur_noise\").setValue(10)\nnuke.thisNode().knob(\"Blur_in\").setValue(140)\nnuke.thisNode().knob(\"uv_scale\").setValue(500)\n"}
+   addUserKnob {22 python_button_Large_Cloud l Large_Cloud -STARTLINE T "nuke.thisNode().knob(\"PositiveNoise_red\").setValue(332)\nnuke.thisNode().knob(\"PositiveNoise_green\").setValue(500)\nnuke.thisNode().knob(\"NegativeNoise_red\").setValue(244)\nnuke.thisNode().knob(\"NegativeNoise_Green\").setValue(164)\nnuke.thisNode().knob(\"Ratio\").setValue(0.9)\nnuke.thisNode().knob(\"rotate\").setValue(0)\nnuke.thisNode().knob(\"Blur_noise\").setValue(10)\nnuke.thisNode().knob(\"Blur_in\").setValue(600)\nnuke.thisNode().knob(\"uv_scale\").setValue(150)\n"}
+   addUserKnob {20 endGroup_1 l endGroup n -1}
+   addUserKnob {20 endGroup n -1}
+   addUserKnob {26 text l " " T " "}
+   addUserKnob {7 Multiply l Multiply_resolution}
+   Multiply {{parent.Crop13.box.r/8192 x1197 0.09}}
+   addUserKnob {7 PositiveNoise_red R 0 500}
+   PositiveNoise_red 500
+   addUserKnob {7 PositiveNoise_green R 0 500}
+   PositiveNoise_green 500
+   addUserKnob {7 NegativeNoise_red R 0 500}
+   NegativeNoise_red 434
+   addUserKnob {7 NegativeNoise_Green R 0 500}
+   NegativeNoise_Green 384
+   addUserKnob {7 Ratio}
+   Ratio 0.9
+   addUserKnob {7 rotate}
+   addUserKnob {7 Blur_noise R 0 100}
+   Blur_noise 30
+   addUserKnob {7 Blur_in R 0 100}
+   Blur_in 1487
+   addUserKnob {14 uv_scale l Strength R 0 100}
+   uv_scale 500
+   addUserKnob {12 tracker l 2D_TRANSFORM}
+  }
+ end_group
+end_group
