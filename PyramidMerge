@@ -1,0 +1,585 @@
+set cut_paste_input [stack 0]
+version 14.1 v8
+push $cut_paste_input
+Group {
+ name PyramidMerge_NFM_MOD3
+ knobChanged "\nif nuke.thisKnob().name() == 'effect_only':\n    nuke.thisNode().knob('correction_level').setEnabled(nuke.thisNode().knob('effect_only').value())\n    nuke.thisNode().knob('Correct_negative_value').setEnabled(nuke.thisNode().knob('effect_only').value())\n    nuke.thisNode().knob('threshold').setEnabled(nuke.thisNode().knob('effect_only').value())"
+ tile_color 0xd16631ff
+ selected true
+ xpos 4020
+ ypos 2006
+ addUserKnob {20 menu l DetailMix}
+ addUserKnob {41 channels T Keymix1.channels}
+ addUserKnob {26 ""}
+ addUserKnob {41 order_1 l " swap input order" T rename_input.order}
+ addUserKnob {26 ""}
+ addUserKnob {41 size l blur_size T Blur21.size}
+ addUserKnob {41 median_size T int_slider.which}
+ addUserKnob {41 which l soft/sharp T Dissolve1.which}
+ addUserKnob {41 filter T Blur21.filter}
+ addUserKnob {41 quality l "" -STARTLINE T Blur21.quality}
+ addUserKnob {26 ""}
+ addUserKnob {7 blur_mix l "mix blur"}
+ blur_mix 1
+ addUserKnob {7 mix_median l "mix median"}
+ mix_median 1
+ addUserKnob {41 which_3 l "mix A" T Dissolve4.which}
+ addUserKnob {26 ""}
+ addUserKnob {6 effect_only l "Effect only" +STARTLINE}
+ effect_only true
+ addUserKnob {6 Correct_negative_value l Correct_Broken_value +STARTLINE}
+ Correct_negative_value true
+ addUserKnob {16 correction_level l Correction_level t "level up negative value"}
+ correction_level 2.2
+ addUserKnob {7 threshold R 0.1 2}
+ threshold 0.1
+ addUserKnob {26 text l "" +STARTLINE}
+ addUserKnob {26 ""}
+ addUserKnob {41 mix T Keymix1.mix}
+ addUserKnob {20 tab l -}
+ addUserKnob {26 contact l "" +STARTLINE T "© 2020 Vincent Forand - vincent.forand@outlook.com\n"}
+ addUserKnob {26 update l "" +STARTLINE T "update V2 : now with FastMedian (thanks to Mark Spindler) if available\n                      and possibility to combine blur and median\n"}
+ addUserKnob {22 set_to_open_on_create T "code = \"nuke.show(nuke.thisNode())\\nnuke.thisNode()\['onCreate'].setValue(None)\"\n\nnuke.thisNode()\['onCreate'].setValue(code)" +STARTLINE}
+ addUserKnob {20 vgas l Vgas}
+ addUserKnob {1 nativeUID +DISABLED}
+ nativeUID d5c003ea-5a3f-11ea-a8b2-40b0764309db
+}
+ Dot {
+  inputs 0
+  name Dot38
+  note_font_size 25
+  xpos 1594
+  ypos 426
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID f420e6ec-3703-11ea-b971-c86000cb725a
+ }
+set N4eeca410 [stack 0]
+push $N4eeca410
+push $N4eeca410
+push $N4eeca410
+push $N4eeca410
+push $N4eeca410
+push $N4eeca410
+push $N4eeca410
+push $N4eeca410
+push $N4eeca410
+push $N4eeca410
+ Switch {
+  inputs 11
+  which 2
+  name int_slider
+  xpos 1561
+  ypos 469
+ }
+ NoOp {
+  inputs 0
+  name rename_input
+  knobChanged "if nuke.thisKnob().name() == 'order':\n    \n    order = 1-nuke.thisKnob().value()\n    \n    a = nuke.toNode('A').input(0)\n    b = nuke.toNode('B').input(0)\n    \n    if order:\n        a.setName('A_Detail')\n        b.setName('B_Blur')\n    else:\n        a.setName('A_Blur')\n        b.setName('B_Detail')"
+  xpos 460
+  ypos -11
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 70cd97c2-3708-11ea-b971-c86000cb725a
+  addUserKnob {6 order +STARTLINE}
+ }
+ Input {
+  inputs 0
+  name A_Detail
+  xpos 261
+  ypos -12
+  number 1
+ }
+ Dot {
+  name A
+  tile_color 0xff000000
+  note_font_size 25
+  xpos 294
+  ypos 93
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 2aafe032-3709-11ea-b971-c86000cb725a
+ }
+ Dot {
+  name Dot11
+  note_font_size 25
+  xpos 294
+  ypos 193
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 8a11f93c-3706-11ea-b971-c86000cb725a
+ }
+set N4eef3c20 [stack 0]
+ Dot {
+  name Dot18
+  xpos -429
+  ypos 193
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID e3c5d844-5336-11ea-9cbf-40b0764309db
+ }
+ Input {
+  inputs 0
+  name B_Blur
+  xpos 660
+  ypos -12
+ }
+ Dot {
+  name B
+  tile_color 0xff000000
+  note_font_size 25
+  xpos 694
+  ypos 93
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 309e786e-3709-11ea-b971-c86000cb725a
+ }
+set N4ed034d0 [stack 0]
+ Dot {
+  name Dot12
+  note_font_size 25
+  xpos 694
+  ypos 193
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 8eacaf64-3706-11ea-b971-c86000cb725a
+ }
+set N4ed08ee0 [stack 0]
+ Switch {
+  inputs 2
+  which {{parent.rename_input.order}}
+  name Switch7
+  xpos -463
+  ypos 304
+ }
+ Dot {
+  name Dot14
+  xpos -424
+  ypos 395
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 15d77b10-5334-11ea-9cbf-40b0764309db
+ }
+ Dot {
+  name Dot13
+  xpos -424
+  ypos 1712
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 118fb1da-5334-11ea-9cbf-40b0764309db
+ }
+push $N4ed08ee0
+push $N4eef3c20
+ Switch {
+  inputs 2
+  which {{parent.rename_input.order}}
+  name Switch1
+  xpos 260
+  ypos 307
+ }
+ Dot {
+  name Dot7
+  note_font_size 25
+  xpos 294
+  ypos 393
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 6c18cb4a-3706-11ea-b971-c86000cb725a
+ }
+set N4ed29200 [stack 0]
+ Dot {
+  name Dot3
+  xpos 294
+  ypos 843
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 2947b74e-ff65-11e6-a9b6-3085a9951cec
+ }
+set N4ed2e950 [stack 0]
+push $N4ed29200
+ Dot {
+  name Dot4
+  xpos 94
+  ypos 393
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID d81d5ffe-cb01-11e7-a561-3085a9951cec
+ }
+set N4ed34130 [stack 0]
+ Dot {
+  name Dot6
+  note_font_size 25
+  xpos -106
+  ypos 393
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 4e48efdc-3706-11ea-b971-c86000cb725a
+ }
+ Median {
+  channels {{{parent.Keymix1.channels}}}
+  size {{parent.Median1.size}}
+  ignore_top_line false
+  mix {{parent.mix_median}}
+  name Median2
+  xpos -140
+  ypos 499
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 7f5d1ba4-55e8-11e7-b7da-3085a9951cec
+ }
+push $N4ed34130
+ Dot {
+  name Dot10
+  note_font_size 25
+  xpos 94
+  ypos 693
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 635bc07a-3706-11ea-b971-c86000cb725a
+ }
+set N4ed4b350 [stack 0]
+ Switch {
+  inputs 2
+  which {{parent.int_slider.which}}
+  name Switch6
+  label "\[value which]"
+  xpos -140
+  ypos 682
+ }
+ Blur {
+  channels {{{parent.Keymix1.channels}}}
+  size 2
+  mix {{parent.blur_mix}}
+  name Blur21
+  xpos -140
+  ypos 838
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID fa862e28-a518-11e6-afd8-3085a9951cec
+ }
+ set C4ed58eb0 [stack 0]
+push $N4ed4b350
+ Dissolve {
+  inputs 2
+  which 1
+  name Dissolve4
+  label "\[value which]"
+  xpos 60
+  ypos 826
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 5e8843fe-dfac-11e9-b054-c86000cb725a
+ }
+set N4ed67290 [stack 0]
+ Merge2 {
+  inputs 2
+  operation divide
+  name Merge1
+  xpos 60
+  ypos 1088
+  addUserKnob {20 Blending_Mode}
+  addUserKnob {22 over T "nuke.thisNode()\['operation'].setValue('over')" +STARTLINE}
+  addUserKnob {22 under -STARTLINE T "nuke.thisNode()\['operation'].setValue('under')"}
+  addUserKnob {22 multiply T "nuke.thisNode()\['operation'].setValue('multiply')" +STARTLINE}
+  addUserKnob {22 stencil -STARTLINE T "nuke.thisNode()\['operation'].setValue('stencil')"}
+  addUserKnob {22 min T "nuke.thisNode()\['operation'].setValue('min')" +STARTLINE}
+  addUserKnob {22 max -STARTLINE T "nuke.thisNode()\['operation'].setValue('max')"}
+  addUserKnob {22 minus T "nuke.thisNode()\['operation'].setValue('minus')" +STARTLINE}
+  addUserKnob {22 plus -STARTLINE T "nuke.thisNode()\['operation'].setValue('plus')"}
+  addUserKnob {22 screen T "nuke.thisNode()\['operation'].setValue('screen')" +STARTLINE}
+  addUserKnob {22 overlay -STARTLINE T "nuke.thisNode()\['operation'].setValue('overlay')"}
+  addUserKnob {22 atop T "nuke.thisNode()\['operation'].setValue('atop')" +STARTLINE}
+  addUserKnob {22 geometric -STARTLINE T "nuke.thisNode()\['operation'].setValue('geometric')"}
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 5ae7248a-a518-11e6-afd8-3085a9951cec
+ }
+push $N4eef3c20
+push $N4ed08ee0
+ Switch {
+  inputs 2
+  which {{parent.rename_input.order}}
+  name Switch2
+  xpos 661
+  ypos 288
+ }
+ Dot {
+  name Dot5
+  xpos 694
+  ypos 393
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID d87ad9ea-cb01-11e7-a561-3085a9951cec
+ }
+set N4ed8def0 [stack 0]
+ Dot {
+  name Dot9
+  note_font_size 25
+  xpos 894
+  ypos 393
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 56aed466-3706-11ea-b971-c86000cb725a
+ }
+ Median {
+  channels {{{parent.Keymix1.channels}}}
+  size {{parent.int_slider.which}}
+  ignore_top_line false
+  mix {{parent.mix_median}}
+  name Median1
+  xpos 860
+  ypos 499
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 7f5d1ba4-55e8-11e7-b7da-3085a9951cec
+ }
+push $N4ed8def0
+ Dot {
+  name Dot8
+  note_font_size 25
+  xpos 694
+  ypos 693
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 545e33aa-3706-11ea-b971-c86000cb725a
+ }
+set N4eda4c50 [stack 0]
+ Switch {
+  inputs 2
+  which {{parent.int_slider.which}}
+  name Switch5
+  label "\[value which]"
+  xpos 860
+  ypos 682
+ }
+clone $C4ed58eb0 {
+  xpos 860
+  ypos 838
+  selected false
+ }
+push $N4eda4c50
+ Dissolve {
+  inputs 2
+  which 1
+  name Dissolve2
+  label "\[value which]"
+  xpos 660
+  ypos 826
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 31cabcca-dfac-11e9-b054-c86000cb725a
+ }
+ Dot {
+  name Dot1
+  xpos 694
+  ypos 1093
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID fe67ebde-b801-11e6-83ca-3085a9951cec
+ }
+set N4edcc880 [stack 0]
+ Merge2 {
+  inputs 2
+  operation multiply
+  name Merge2
+  xpos 60
+  ypos 1238
+  addUserKnob {20 Blending_Mode}
+  addUserKnob {22 over T "nuke.thisNode()\['operation'].setValue('over')" +STARTLINE}
+  addUserKnob {22 under -STARTLINE T "nuke.thisNode()\['operation'].setValue('under')"}
+  addUserKnob {22 multiply T "nuke.thisNode()\['operation'].setValue('multiply')" +STARTLINE}
+  addUserKnob {22 stencil -STARTLINE T "nuke.thisNode()\['operation'].setValue('stencil')"}
+  addUserKnob {22 min T "nuke.thisNode()\['operation'].setValue('min')" +STARTLINE}
+  addUserKnob {22 max -STARTLINE T "nuke.thisNode()\['operation'].setValue('max')"}
+  addUserKnob {22 minus T "nuke.thisNode()\['operation'].setValue('minus')" +STARTLINE}
+  addUserKnob {22 plus -STARTLINE T "nuke.thisNode()\['operation'].setValue('plus')"}
+  addUserKnob {22 screen T "nuke.thisNode()\['operation'].setValue('screen')" +STARTLINE}
+  addUserKnob {22 overlay -STARTLINE T "nuke.thisNode()\['operation'].setValue('overlay')"}
+  addUserKnob {22 atop T "nuke.thisNode()\['operation'].setValue('atop')" +STARTLINE}
+  addUserKnob {22 geometric -STARTLINE T "nuke.thisNode()\['operation'].setValue('geometric')"}
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 6309d14e-a518-11e6-afd8-3085a9951cec
+ }
+push $N4ed2e950
+push $N4ed67290
+ Merge2 {
+  inputs 2
+  operation minus
+  name Merge57
+  xpos 260
+  ypos 1088
+  addUserKnob {20 Blending_Mode}
+  addUserKnob {22 over T "nuke.thisNode()\['operation'].setValue('over')" +STARTLINE}
+  addUserKnob {22 under -STARTLINE T "nuke.thisNode()\['operation'].setValue('under')"}
+  addUserKnob {22 multiply T "nuke.thisNode()\['operation'].setValue('multiply')" +STARTLINE}
+  addUserKnob {22 stencil -STARTLINE T "nuke.thisNode()\['operation'].setValue('stencil')"}
+  addUserKnob {22 min T "nuke.thisNode()\['operation'].setValue('min')" +STARTLINE}
+  addUserKnob {22 max -STARTLINE T "nuke.thisNode()\['operation'].setValue('max')"}
+  addUserKnob {22 minus T "nuke.thisNode()\['operation'].setValue('minus')" +STARTLINE}
+  addUserKnob {22 plus -STARTLINE T "nuke.thisNode()\['operation'].setValue('plus')"}
+  addUserKnob {22 screen T "nuke.thisNode()\['operation'].setValue('screen')" +STARTLINE}
+  addUserKnob {22 overlay -STARTLINE T "nuke.thisNode()\['operation'].setValue('overlay')"}
+  addUserKnob {22 atop T "nuke.thisNode()\['operation'].setValue('atop')" +STARTLINE}
+  addUserKnob {22 geometric -STARTLINE T "nuke.thisNode()\['operation'].setValue('geometric')"}
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 5ae7248a-a518-11e6-afd8-3085a9951cec
+ }
+push $N4edcc880
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge58
+  xpos 260
+  ypos 1238
+  addUserKnob {20 Blending_Mode}
+  addUserKnob {22 over T "nuke.thisNode()\['operation'].setValue('over')" +STARTLINE}
+  addUserKnob {22 under -STARTLINE T "nuke.thisNode()\['operation'].setValue('under')"}
+  addUserKnob {22 multiply T "nuke.thisNode()\['operation'].setValue('multiply')" +STARTLINE}
+  addUserKnob {22 stencil -STARTLINE T "nuke.thisNode()\['operation'].setValue('stencil')"}
+  addUserKnob {22 min T "nuke.thisNode()\['operation'].setValue('min')" +STARTLINE}
+  addUserKnob {22 max -STARTLINE T "nuke.thisNode()\['operation'].setValue('max')"}
+  addUserKnob {22 minus T "nuke.thisNode()\['operation'].setValue('minus')" +STARTLINE}
+  addUserKnob {22 plus -STARTLINE T "nuke.thisNode()\['operation'].setValue('plus')"}
+  addUserKnob {22 screen T "nuke.thisNode()\['operation'].setValue('screen')" +STARTLINE}
+  addUserKnob {22 overlay -STARTLINE T "nuke.thisNode()\['operation'].setValue('overlay')"}
+  addUserKnob {22 atop T "nuke.thisNode()\['operation'].setValue('atop')" +STARTLINE}
+  addUserKnob {22 geometric -STARTLINE T "nuke.thisNode()\['operation'].setValue('geometric')"}
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 6309d14e-a518-11e6-afd8-3085a9951cec
+ }
+ Dissolve {
+  inputs 2
+  which 1
+  name Dissolve1
+  xpos 260
+  ypos 1334
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 4e3dacc0-ff65-11e6-a9b6-3085a9951cec
+ }
+set N4ec07240 [stack 0]
+ Merge2 {
+  inputs 2
+  operation from
+  name Merge3
+  xpos 257
+  ypos 1709
+  addUserKnob {20 Blending_Mode}
+  addUserKnob {22 over T "nuke.thisNode()\['operation'].setValue('over')" +STARTLINE}
+  addUserKnob {22 under -STARTLINE T "nuke.thisNode()\['operation'].setValue('under')"}
+  addUserKnob {22 multiply T "nuke.thisNode()\['operation'].setValue('multiply')" +STARTLINE}
+  addUserKnob {22 stencil -STARTLINE T "nuke.thisNode()\['operation'].setValue('stencil')"}
+  addUserKnob {22 min T "nuke.thisNode()\['operation'].setValue('min')" +STARTLINE}
+  addUserKnob {22 max -STARTLINE T "nuke.thisNode()\['operation'].setValue('max')"}
+  addUserKnob {22 minus T "nuke.thisNode()\['operation'].setValue('minus')" +STARTLINE}
+  addUserKnob {22 plus -STARTLINE T "nuke.thisNode()\['operation'].setValue('plus')"}
+  addUserKnob {22 screen T "nuke.thisNode()\['operation'].setValue('screen')" +STARTLINE}
+  addUserKnob {22 overlay -STARTLINE T "nuke.thisNode()\['operation'].setValue('overlay')"}
+  addUserKnob {22 atop T "nuke.thisNode()\['operation'].setValue('atop')" +STARTLINE}
+  addUserKnob {22 geometric -STARTLINE T "nuke.thisNode()\['operation'].setValue('geometric')"}
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID f6a3139e-5333-11ea-9cbf-40b0764309db
+ }
+ Dot {
+  name Dot16
+  xpos 294
+  ypos 1800
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID fbb715fa-5334-11ea-9cbf-40b0764309db
+ }
+set N4ec25700 [stack 0]
+ Keyer {
+  invert true
+  operation "luminance key"
+  range {{-(parent.threshold/100)} 0 0 1}
+  name Keyer9
+  xpos 106
+  ypos 1869
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 4f8d9aec-525d-11ea-9372-40b0764309db
+ }
+push $N4ec25700
+ Grade {
+  inputs 1+1
+  whitepoint {{parent.correction_level}}
+  black_clamp false
+  name Grade21
+  xpos 260
+  ypos 1875
+  disable {{!(parent.Correct_negative_value) x1054 1 x1086 1}}
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 1e4acce2-525e-11ea-9372-40b0764309db
+ }
+ Dot {
+  name Dot15
+  xpos 294
+  ypos 2034
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 4b87b0c2-5334-11ea-9cbf-40b0764309db
+ }
+push $N4edcc880
+ Shuffle {
+  red white
+  green white
+  blue white
+  alpha white
+  name Shuffle1
+  xpos 660
+  ypos 1238
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 06f9b9ee-b802-11e6-83ca-3085a9951cec
+ }
+push $N4ec07240
+push $N4ed034d0
+ Dot {
+  name Dot2
+  xpos 494
+  ypos 93
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID 2730f3a2-ec7e-11e6-9140-3085a9951cec
+ }
+ Keymix {
+  inputs 3
+  channels rgb
+  name Keymix1
+  xpos 460
+  ypos 1580
+  addUserKnob {20 vgas l Vgas +INVISIBLE}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID f864061e-b801-11e6-83ca-3085a9951cec
+ }
+ Switch {
+  inputs 2
+  which {{parent.effect_only x1071 0}}
+  name Result
+  xpos 460
+  ypos 2031
+ }
+set N4ec6eca0 [stack 0]
+ Output {
+  name Output1
+  xpos 460
+  ypos 2190
+ }
+push $N4ec6eca0
+ Viewer {
+  frame_range 1017-1251
+  viewerProcess "sRGB (default)"
+  name Viewer1
+  xpos 214
+  ypos 1762
+  addUserKnob {20 vgas l Vgas}
+  addUserKnob {1 nativeUID +DISABLED}
+  nativeUID b644a51e-6306-11ea-803d-40b0764309db
+ }
+end_group
